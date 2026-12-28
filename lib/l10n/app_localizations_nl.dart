@@ -48,6 +48,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get copy => 'Kopiëren';
 
   @override
+  String get share => 'Delen';
+
+  @override
   String get record => 'Opnemen';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get download => 'Downloaden';
+
+  @override
+  String get modelUpgradeTitle => 'Nieuw spraakmodel beschikbaar';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel vervangt $oldModel. De download is $size MB. $oldModel blijft tot dan werken en wordt daarna verwijderd. Bij voorkeur via wifi.';
+  }
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Vervangen door $newModel. Je kunt het blijven gebruiken, maar na verwijderen niet opnieuw downloaden.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Spraakherkenning met sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) en Whisper (OpenAI, MIT).';
+      'Spraakherkenning met sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) en Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

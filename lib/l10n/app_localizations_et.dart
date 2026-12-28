@@ -48,6 +48,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get copy => 'Kopeeri';
 
   @override
+  String get share => 'Jaga';
+
+  @override
   String get record => 'Salvesta';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get download => 'Laadi alla';
+
+  @override
+  String get modelUpgradeTitle => 'Saadaval on uus kõnemudel';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel asendab mudelit $oldModel. Allalaadimise maht on $size MB. $oldModel töötab seni edasi ja kustutatakse seejärel. Soovitatavalt Wi-Fi kaudu.';
+  }
+
+  @override
+  String get later => 'Hiljem';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Asendatud mudeliga $newModel. Võid seda edasi kasutada, kuid pärast kustutamist ei saa seda uuesti alla laadida.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Kõnetuvastus: sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ja Whisper (OpenAI, MIT).';
+      'Kõnetuvastus: sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ja Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

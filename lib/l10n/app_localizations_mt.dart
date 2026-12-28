@@ -48,6 +48,9 @@ class AppLocalizationsMt extends AppLocalizations {
   String get copy => 'Ikkopja';
 
   @override
+  String get share => 'Aqsam';
+
+  @override
   String get record => 'Irrekordja';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get download => 'Niżżel';
+
+  @override
+  String get modelUpgradeTitle => 'Mudell ġdid tad-diskors disponibbli';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel jieħu post $oldModel. It-tniżżil huwa ta\' $size MB. $oldModel jibqa\' jaħdem sa dakinhar u mbagħad jitħassar. L-aħjar bil-Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Aktar tard';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Mibdul b\'$newModel. Tista\' tkompli tużah, iżda ladarba jitħassar ma jkunx jista\' jerġa\' jitniżżel.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -231,7 +250,7 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Rikonoxximent tad-diskors b\'sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) u Whisper (OpenAI, MIT).';
+      'Rikonoxximent tad-diskors b\'sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) u Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

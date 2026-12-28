@@ -48,6 +48,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get copy => 'Kopiatu';
 
   @override
+  String get share => 'Partekatu';
+
+  @override
   String get record => 'Grabatu';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get download => 'Deskargatu';
+
+  @override
+  String get modelUpgradeTitle => 'Ahots-eredu berria eskuragarri';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel ereduak $oldModel ordezten du. Deskarga $size MB da. $oldModel ordura arte erabilgarri egongo da, eta gero ezabatu egingo da. Hobe wifi bidez.';
+  }
+
+  @override
+  String get later => 'Geroago';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return '$newModel ereduak ordezten du. Erabiltzen jarrai dezakezu, baina ezabatu ondoren ezin izango da berriro deskargatu.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Ahots-ezagutza sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) eta Whisper (OpenAI, MIT) bidez.';
+      'Ahots-ezagutza sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) eta Whisper (OpenAI, MIT) bidez.';
 
   @override
   String get licensesIntro =>

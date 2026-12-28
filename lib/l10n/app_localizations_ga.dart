@@ -48,6 +48,9 @@ class AppLocalizationsGa extends AppLocalizations {
   String get copy => 'Cóipeáil';
 
   @override
+  String get share => 'Comhroinn';
+
+  @override
   String get record => 'Taifead';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get download => 'Íoslódáil';
+
+  @override
+  String get modelUpgradeTitle => 'Samhail chainte nua ar fáil';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return 'Tagann $newModel in áit $oldModel. Tá $size MB san íoslódáil. Leanfaidh $oldModel ag obair go dtí sin agus scriosfar ansin é. Is fearr é a dhéanamh thar Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Níos déanaí';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Tá $newModel tagtha ina áit. Is féidir leat leanúint á úsáid, ach ní féidir é a íoslódáil arís tar éis é a scriosadh.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Aithint cainte le sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) agus Whisper (OpenAI, MIT).';
+      'Aithint cainte le sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) agus Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

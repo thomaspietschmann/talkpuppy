@@ -48,6 +48,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get copy => 'Kopioi';
 
   @override
+  String get share => 'Jaa';
+
+  @override
   String get record => 'Nauhoita';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get download => 'Lataa';
+
+  @override
+  String get modelUpgradeTitle => 'Uusi puhemalli saatavilla';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel korvaa mallin $oldModel. Latauksen koko on $size MB. $oldModel toimii siihen asti ja poistetaan sen jälkeen. Mieluiten Wi-Fi-yhteydellä.';
+  }
+
+  @override
+  String get later => 'Myöhemmin';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Korvattu mallilla $newModel. Voit jatkaa sen käyttöä, mutta poistamisen jälkeen sitä ei voi ladata uudelleen.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Puheentunnistus: sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ja Whisper (OpenAI, MIT).';
+      'Puheentunnistus: sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ja Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

@@ -48,6 +48,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get copy => 'Капіраваць';
 
   @override
+  String get share => 'Падзяліцца';
+
+  @override
   String get record => 'Запісаць';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get download => 'Спампаваць';
+
+  @override
+  String get modelUpgradeTitle => 'Даступная новая маўленчая мадэль';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel замяняе $oldModel. Памер спампоўкі: $size MB. Да таго часу $oldModel працуе далей, а потым выдаляецца. Лепш праз Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Пазней';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Заменена на $newModel. Ёю можна карыстацца далей, але пасля выдалення спампаваць яе зноў не атрымаецца.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Распазнаванне маўлення з дапамогай sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) і Whisper (OpenAI, MIT).';
+      'Распазнаванне маўлення з дапамогай sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) і Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

@@ -20,7 +20,8 @@ const List<String> kCommonLanguages = [
   'ar',
 ];
 
-/// The 25 European languages nvidia/parakeet-tdt-0.6b-v3 was trained on.
+/// The 25 European languages nvidia/parakeet-tdt-0.6b-v3 and Moondream's
+/// Parakeet Ultra (a post-trained v3) were trained on.
 const List<String> kParakeetLanguages = [
   'bg',
   'hr',
@@ -85,37 +86,37 @@ const List<String> kNemotronLanguages = [
 
 const _hfCsukuangfj = 'https://huggingface.co/csukuangfj';
 
-/// All models the app can download and use, ordered roughly from
+/// All models the app offers for download, ordered roughly from
 /// "best on a capable phone" to "fits anywhere".
 final List<ModelSpec> kModelCatalog = [
   ModelSpec(
-    id: 'parakeet-tdt-0.6b-v3-int8',
-    displayName: 'Parakeet TDT 0.6B v3',
+    id: 'parakeet-tdt-0.6b-ultra-int8',
+    displayName: 'Parakeet Ultra',
     engine: ModelEngine.nemoTransducer,
     baseUrl:
-        '$_hfCsukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/'
-        'resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/',
+        '$_hfCsukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8/'
+        'resolve/4b0343cafa24552cee726dedd0c36d7aaf97d87d/',
     files: const [
       ModelFileSpec(
         remoteName: 'encoder.int8.onnx',
         localName: 'encoder.int8.onnx',
-        sizeBytes: 652184281,
+        sizeBytes: 653312951,
         sha256:
-            'acfc2b4456377e15d04f0243af540b7fe7c992f8d898d751cf134c3a55fd2247',
+            '11c856ea0e80397aeff33bdb14ff80e7adf67d331da1797626a9c57b16aa1250',
       ),
       ModelFileSpec(
         remoteName: 'decoder.int8.onnx',
         localName: 'decoder.int8.onnx',
-        sizeBytes: 11845275,
+        sizeBytes: 11845274,
         sha256:
-            '179e50c43d1a9de79c8a24149a2f9bac6eb5981823f2a2ed88d655b24248db4e',
+            '1fab98fe6c12aded87d2da66272cc9e148d0a0044ce3850a12fe56302ec4a922',
       ),
       ModelFileSpec(
         remoteName: 'joiner.int8.onnx',
         localName: 'joiner.int8.onnx',
         sizeBytes: 6355277,
         sha256:
-            '3164c13fc2821009440d20fcb5fdc78bff28b4db2f8d0f0b329101719c0948b3',
+            '8a71aaccfdba3d451775507a889afd2257d2e754463fd81095a8c8f290f924c2',
       ),
       ModelFileSpec(
         remoteName: 'tokens.txt',
@@ -273,7 +274,71 @@ final List<ModelSpec> kModelCatalog = [
   ),
 ];
 
-ModelSpec modelById(String id) => kModelCatalog.firstWhere(
+/// Models the app no longer offers. Whoever has one installed can keep using
+/// it until its replacement ([ModelSpec.replacedBy]) is downloaded; see
+/// `ModelUpgradeController`.
+///
+/// To retire a model, move its entry here and set `replacedBy`. Keep the
+/// entry (id and files) for good: it is how old installations are
+/// recognized and cleaned up. Replacements may be retired later, too.
+final List<ModelSpec> kRetiredModels = [
+  ModelSpec(
+    id: 'parakeet-tdt-0.6b-v3-int8',
+    displayName: 'Parakeet TDT 0.6B v3',
+    engine: ModelEngine.nemoTransducer,
+    baseUrl:
+        '$_hfCsukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/'
+        'resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/',
+    files: const [
+      ModelFileSpec(
+        remoteName: 'encoder.int8.onnx',
+        localName: 'encoder.int8.onnx',
+        sizeBytes: 652184281,
+        sha256:
+            'acfc2b4456377e15d04f0243af540b7fe7c992f8d898d751cf134c3a55fd2247',
+      ),
+      ModelFileSpec(
+        remoteName: 'decoder.int8.onnx',
+        localName: 'decoder.int8.onnx',
+        sizeBytes: 11845275,
+        sha256:
+            '179e50c43d1a9de79c8a24149a2f9bac6eb5981823f2a2ed88d655b24248db4e',
+      ),
+      ModelFileSpec(
+        remoteName: 'joiner.int8.onnx',
+        localName: 'joiner.int8.onnx',
+        sizeBytes: 6355277,
+        sha256:
+            '3164c13fc2821009440d20fcb5fdc78bff28b4db2f8d0f0b329101719c0948b3',
+      ),
+      ModelFileSpec(
+        remoteName: 'tokens.txt',
+        localName: 'tokens.txt',
+        sizeBytes: 93939,
+        sha256:
+            'd58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d',
+      ),
+    ],
+    languages: ['auto', ...kParakeetLanguages],
+    recommendedRamGb: 6,
+    replacedBy: 'parakeet-tdt-0.6b-ultra-int8',
+  ),
+];
+
+/// Everything that can be on a device: offered and retired models.
+final List<ModelSpec> kKnownModels = [...kModelCatalog, ...kRetiredModels];
+
+ModelSpec modelById(String id) => kKnownModels.firstWhere(
   (m) => m.id == id,
   orElse: () => kModelCatalog.last,
 );
+
+/// The offered model that replaces [retired], following the chain if the
+/// direct replacement has been retired as well.
+ModelSpec replacementFor(ModelSpec retired) {
+  var model = retired;
+  while (model.replacedBy != null) {
+    model = kKnownModels.firstWhere((m) => m.id == model.replacedBy);
+  }
+  return model;
+}

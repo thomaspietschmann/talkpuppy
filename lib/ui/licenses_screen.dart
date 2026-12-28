@@ -9,6 +9,7 @@ class LicensesScreen extends StatelessWidget {
   const LicensesScreen({super.key});
 
   static const _models = [
+    ('Parakeet Ultra', 'Moondream, NVIDIA · CC BY 4.0'),
     ('Parakeet TDT 0.6B v3', 'NVIDIA · CC BY 4.0'),
     ('Nemotron 3.5 ASR Streaming', 'NVIDIA · OpenMDW 1.1'),
     ('Whisper', 'OpenAI · MIT'),

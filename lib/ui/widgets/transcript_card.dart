@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../l10n/l10n_text.dart';
 import '../../models/recording.dart';
+import '../share_transcript.dart';
 
 class TranscriptCard extends StatefulWidget {
   const TranscriptCard({
@@ -25,6 +27,73 @@ class _TranscriptCardState extends State<TranscriptCard> {
   // Shared by the Scrollbar and the scroll view so the thumb is always
   // visible when the transcript is longer than the box.
   final _scrollController = ScrollController();
+  final _textKey = GlobalKey();
+
+  /// What was shown last. [Recording]s are changed in place, so the old
+  /// widget can't tell.
+  String? _shownId;
+  int _shownClips = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // After a live preview this card is new, but the recording may be a
+    // continued one.
+    _trackRecording(appended: (widget.recording?.clips.length ?? 0) > 1);
+  }
+
+  @override
+  void didUpdateWidget(TranscriptCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final recording = widget.recording;
+    _trackRecording(
+      appended:
+          recording != null &&
+          recording.id == _shownId &&
+          recording.clips.length > _shownClips,
+    );
+  }
+
+  void _trackRecording({required bool appended}) {
+    _shownId = widget.recording?.id;
+    _shownClips = widget.recording?.clips.length ?? 0;
+    if (appended) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showLastClip());
+    }
+  }
+
+  /// Scrolls to where the text of a continued recording's last clip starts.
+  void _showLastClip() {
+    final recording = widget.recording;
+    if (!mounted || recording == null || !_scrollController.hasClients) return;
+    final added = recording.clips.last.text.trim();
+    if (added.isEmpty) return;
+    final editable = _findEditable(_textKey.currentContext);
+    if (editable == null) return;
+    final start = editable.getLocalRectForCaret(
+      TextPosition(offset: recording.text.length - added.length),
+    );
+    _scrollController.animateTo(
+      start.top.clamp(0, _scrollController.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  static RenderEditable? _findEditable(BuildContext? context) {
+    RenderEditable? found;
+    void visit(Element element) {
+      if (found != null) return;
+      if (element is StatefulElement && element.state is EditableTextState) {
+        found = (element.state as EditableTextState).renderEditable;
+        return;
+      }
+      element.visitChildren(visit);
+    }
+
+    context?.visitChildElements(visit);
+    return found;
+  }
 
   @override
   void dispose() {
@@ -92,6 +161,7 @@ class _TranscriptCardState extends State<TranscriptCard> {
                   child: Semantics(
                     identifier: 'transcript_text',
                     child: SelectableText(
+                      key: _textKey,
                       recording.text.isEmpty
                           ? l10n.noTextRecognized
                           : recording.text,
@@ -115,6 +185,20 @@ class _TranscriptCardState extends State<TranscriptCard> {
                   ),
                 ),
                 const SizedBox(width: 12),
+                Semantics(
+                  identifier: 'share_button',
+                  child: Builder(
+                    builder: (buttonContext) => IconButton.filledTonal(
+                      onPressed: recording.text.trim().isEmpty
+                          ? null
+                          : () =>
+                                shareTranscript(buttonContext, recording.text),
+                      icon: Icon(Icons.adaptive.share),
+                      tooltip: l10n.share,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
                 Semantics(
                   identifier: 'retranscribe_button',
                   child: IconButton.filledTonal(

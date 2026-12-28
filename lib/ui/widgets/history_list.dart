@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n_text.dart';
 import '../../models/recording.dart';
+import '../share_transcript.dart';
 
-class HistoryList extends StatelessWidget {
+class HistoryList extends StatefulWidget {
   const HistoryList({
     super.key,
     required this.recordings,
@@ -21,6 +22,20 @@ class HistoryList extends StatelessWidget {
   final void Function(Recording) onTapCopy;
   final void Function(Recording) onDelete;
   final void Function(Recording) onRetranscribe;
+
+  @override
+  State<HistoryList> createState() => _HistoryListState();
+}
+
+class _HistoryListState extends State<HistoryList> {
+  /// Recordings shown with their full text instead of a one-line preview.
+  final _expandedIds = <String>{};
+
+  void _toggle(Recording recording) {
+    setState(() {
+      if (!_expandedIds.remove(recording.id)) _expandedIds.add(recording.id);
+    });
+  }
 
   String _dayLabel(BuildContext context, DateTime date) {
     final now = DateTime.now();
@@ -41,6 +56,8 @@ class HistoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final recordings = widget.recordings;
+    final editable = widget.editable;
     if (recordings.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -68,10 +85,13 @@ class HistoryList extends StatelessWidget {
       }
 
       final preview = recording.text.replaceAll('\n', ' ').trim();
+      final expandable = preview.isNotEmpty;
+      final expanded = expandable && _expandedIds.contains(recording.id);
 
       children.add(
         Semantics(
           identifier: 'history_item_${recording.id}',
+          expanded: expandable ? expanded : null,
           child: Dismissible(
             key: ValueKey(recording.id),
             direction: editable
@@ -89,24 +109,51 @@ class HistoryList extends StatelessWidget {
                 color: theme.colorScheme.onErrorContainer,
               ),
             ),
-            onDismissed: (_) => onDelete(recording),
+            onDismissed: (_) => widget.onDelete(recording),
             child: Card(
               margin: const EdgeInsets.symmetric(vertical: 4),
               child: ListTile(
-                onTap: () => onTapCopy(recording),
+                onTap: expandable ? () => _toggle(recording) : null,
                 onLongPress: editable
                     ? () => _showActions(context, recording)
                     : null,
                 title: Text(
-                  preview.isEmpty ? context.l10n.noTextRecognized : preview,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  !expandable
+                      ? context.l10n.noTextRecognized
+                      : expanded
+                      ? recording.text.trim()
+                      : preview,
+                  maxLines: expanded ? null : 1,
+                  overflow: expanded ? null : TextOverflow.ellipsis,
                 ),
-                subtitle: Text(_timeLabel(context, recording.updatedAt)),
-                trailing: IconButton(
-                  icon: const Icon(Icons.copy_rounded),
-                  tooltip: context.l10n.copy,
-                  onPressed: () => onTapCopy(recording),
+                subtitle: Row(
+                  children: [
+                    Text(_timeLabel(context, recording.updatedAt)),
+                    if (expandable)
+                      Icon(
+                        expanded ? Icons.expand_less : Icons.expand_more,
+                        size: 20,
+                      ),
+                  ],
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (preview.isNotEmpty)
+                      Builder(
+                        builder: (buttonContext) => IconButton(
+                          icon: Icon(Icons.adaptive.share),
+                          tooltip: context.l10n.share,
+                          onPressed: () =>
+                              shareTranscript(buttonContext, recording.text),
+                        ),
+                      ),
+                    IconButton(
+                      icon: const Icon(Icons.copy_rounded),
+                      tooltip: context.l10n.copy,
+                      onPressed: () => widget.onTapCopy(recording),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -131,7 +178,7 @@ class HistoryList extends StatelessWidget {
               title: Text(context.l10n.retranscribe),
               onTap: () {
                 Navigator.pop(sheetContext);
-                onRetranscribe(recording);
+                widget.onRetranscribe(recording);
               },
             ),
             ListTile(
@@ -139,7 +186,7 @@ class HistoryList extends StatelessWidget {
               title: Text(context.l10n.delete),
               onTap: () {
                 Navigator.pop(sheetContext);
-                onDelete(recording);
+                widget.onDelete(recording);
               },
             ),
           ],

@@ -28,7 +28,7 @@ class _RetranscribeSheetState extends State<RetranscribeSheet> {
   /// Installed models that can be forced to [language].
   List<ModelSpec> _installedModelsFor(BuildContext context, String language) {
     final ids = ControllerScope.of(context).modelManager.downloadedIds;
-    return kModelCatalog
+    return kKnownModels
         .where((m) => m.canForceLanguage(language) && ids.contains(m.id))
         .toList();
   }
@@ -39,7 +39,7 @@ class _RetranscribeSheetState extends State<RetranscribeSheet> {
     if (defaultId != null && scope.modelManager.downloadedIds.contains(defaultId)) {
       return modelById(defaultId);
     }
-    final anyInstalled = kModelCatalog
+    final anyInstalled = kKnownModels
         .where((m) => scope.modelManager.downloadedIds.contains(m.id))
         .toList();
     return anyInstalled.isEmpty ? null : anyInstalled.first;

@@ -48,6 +48,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get copy => 'Kopiraj';
 
   @override
+  String get share => 'Deli';
+
+  @override
   String get record => 'Snemaj';
 
   @override
@@ -108,6 +111,22 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get download => 'Prenesi';
+
+  @override
+  String get modelUpgradeTitle => 'Na voljo je nov govorni model';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel nadomešča $oldModel. Prenos obsega $size MB. $oldModel do takrat deluje naprej, nato se izbriše. Najbolje prek omrežja Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Pozneje';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Nadomešča ga $newModel. Lahko ga še naprej uporabljaš, po izbrisu pa ga ne bo več mogoče prenesti.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -229,7 +248,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Prepoznavanje govora s sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) in Whisper (OpenAI, MIT).';
+      'Prepoznavanje govora s sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) in Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

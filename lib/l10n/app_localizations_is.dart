@@ -48,6 +48,9 @@ class AppLocalizationsIs extends AppLocalizations {
   String get copy => 'Afrita';
 
   @override
+  String get share => 'Deila';
+
+  @override
   String get record => 'Taka upp';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get download => 'Sækja';
+
+  @override
+  String get modelUpgradeTitle => 'Nýtt tallíkan í boði';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel kemur í stað $oldModel. Niðurhalið er $size MB. $oldModel virkar áfram þangað til og er síðan eytt. Helst um Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Seinna';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return '$newModel kemur í staðinn. Þú getur notað það áfram, en eftir eyðingu er ekki hægt að sækja það aftur.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Talgreining með sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) og Whisper (OpenAI, MIT).';
+      'Talgreining með sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) og Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

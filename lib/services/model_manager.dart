@@ -97,7 +97,7 @@ class ModelManager extends ChangeNotifier {
 
   Future<Set<String>> downloadedModelIds() async {
     final result = <String>{};
-    for (final model in kModelCatalog) {
+    for (final model in kKnownModels) {
       if (await isDownloaded(model)) {
         result.add(model.id);
       }

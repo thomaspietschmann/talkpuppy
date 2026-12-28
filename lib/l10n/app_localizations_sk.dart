@@ -48,6 +48,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get copy => 'Kopírovať';
 
   @override
+  String get share => 'Zdieľať';
+
+  @override
   String get record => 'Nahrávať';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get download => 'Stiahnuť';
+
+  @override
+  String get modelUpgradeTitle => 'K dispozícii je nový hlasový model';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel nahrádza $oldModel. Veľkosť sťahovania: $size MB. $oldModel dovtedy funguje ďalej a potom sa odstráni. Najlepšie cez Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Neskôr';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Nahradený modelom $newModel. Môžeš ho ďalej používať, ale po odstránení sa už nedá znova stiahnuť.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -229,7 +248,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Rozpoznávanie reči pomocou sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) a Whisper (OpenAI, MIT).';
+      'Rozpoznávanie reči pomocou sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) a Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

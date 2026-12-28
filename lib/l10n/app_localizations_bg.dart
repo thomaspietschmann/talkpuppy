@@ -48,6 +48,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get copy => 'Копирай';
 
   @override
+  String get share => 'Споделяне';
+
+  @override
   String get record => 'Запис';
 
   @override
@@ -108,6 +111,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get download => 'Изтегли';
+
+  @override
+  String get modelUpgradeTitle => 'Наличен е нов гласов модел';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel заменя $oldModel. Изтеглянето е $size MB. Дотогава $oldModel продължава да работи, а след това се изтрива. Най-добре през Wi-Fi.';
+  }
+
+  @override
+  String get later => 'По-късно';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Заменен от $newModel. Можеш да продължиш да го използваш, но след изтриване не може да се изтегли отново.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -229,7 +248,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Разпознаване на говор чрез sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) и Whisper (OpenAI, MIT).';
+      'Разпознаване на говор чрез sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) и Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

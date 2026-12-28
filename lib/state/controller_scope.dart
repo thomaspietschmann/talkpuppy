@@ -4,6 +4,7 @@ import '../services/history_store.dart';
 import '../services/model_manager.dart';
 import '../services/settings_service.dart';
 import 'app_controller.dart';
+import 'model_upgrade_controller.dart';
 
 /// Makes the app's long-lived services available anywhere below it in the
 /// widget tree. The services themselves are singletons for the app's
@@ -17,6 +18,7 @@ class ControllerScope extends InheritedWidget {
     required this.settings,
     required this.historyStore,
     required this.modelManager,
+    required this.modelUpgrades,
     required super.child,
   });
 
@@ -24,6 +26,7 @@ class ControllerScope extends InheritedWidget {
   final SettingsService settings;
   final HistoryStore historyStore;
   final ModelManager modelManager;
+  final ModelUpgradeController modelUpgrades;
 
   static ControllerScope of(BuildContext context) {
     final scope = context

@@ -244,6 +244,12 @@ abstract class AppLocalizations {
   /// **'Copy'**
   String get copy;
 
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
   /// Label under the big microphone button when idle.
   ///
   /// In en, this message translates to:
@@ -357,6 +363,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get download;
+
+  /// No description provided for @modelUpgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New speech model available'**
+  String get modelUpgradeTitle;
+
+  /// No description provided for @modelUpgradeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{newModel} replaces {oldModel}. The download is {size} MB. {oldModel} keeps working until then and is deleted afterwards. Best done over Wi-Fi.'**
+  String modelUpgradeBody(String newModel, String oldModel, int size);
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @modelRetiredNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by {newModel}. You can keep using it, but once deleted it can\'t be downloaded again.'**
+  String modelRetiredNote(String newModel);
 
   /// No description provided for @downloadFailed.
   ///
@@ -565,7 +595,7 @@ abstract class AppLocalizations {
   /// No description provided for @licensesLegalese.
   ///
   /// In en, this message translates to:
-  /// **'Speech recognition with sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) and Whisper (OpenAI, MIT).'**
+  /// **'Speech recognition with sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) and Whisper (OpenAI, MIT).'**
   String get licensesLegalese;
 
   /// No description provided for @licensesIntro.

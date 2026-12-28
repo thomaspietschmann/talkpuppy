@@ -13,6 +13,8 @@ transcript is already in your clipboard, ready to paste into any app.
 - **No friction**: one big record button, auto-copy after transcription,
   "continue recording" to append to the last text, re-transcribe with a
   different language or model.
+- **Share**: send any transcript straight to a messenger or other app via the
+  system share sheet.
 - **Dictate into any app (Android)**: a floating record button over other
   apps inserts the transcript right at the cursor — see
   [Floating button](#floating-button-android).
@@ -29,11 +31,15 @@ by side.
 
 | Model | Download | Languages | Strengths | Weaknesses |
 |---|---|---|---|---|
-| Parakeet TDT 0.6B v3 (NVIDIA) | ~640 MB | 25 European, detected automatically | Very accurate and fast | Text only after you stop; language can't be fixed; needs ≥ 6 GB RAM |
+| Parakeet Ultra (Moondream, based on NVIDIA Parakeet TDT 0.6B v3) | ~640 MB | 25 European, detected automatically | Very accurate and fast | Text only after you stop; language can't be fixed; needs ≥ 6 GB RAM |
 | Nemotron 3.5 ASR Streaming (NVIDIA) | ~650 MB | 28, detected automatically or fixed | Live preview while you speak, text ready right after stop | Usually a little less accurate than Parakeet; needs ≥ 6 GB RAM |
 | Whisper Small (OpenAI) | ~360 MB | 99, detected automatically or fixed | Most languages, good accuracy | Slower; can occasionally make up words on silence or noise; ≥ 4 GB RAM |
 | Whisper Base (OpenAI) | ~150 MB | 99 | Small download for older phones | Noticeably less accurate than Small; ≥ 3 GB RAM |
 | Whisper Tiny (OpenAI) | ~100 MB | 99 | Smallest and fastest, runs on practically any phone | Least accurate; best for short, clearly spoken notes |
+
+When a model is replaced by a better one, the app says so on the start
+screen. The old model keeps working until the new one is downloaded and
+loads, and is deleted then. Nothing is downloaded without a tap.
 
 ## Install
 
@@ -129,7 +135,8 @@ models apply:
 
 | Model | Original | License |
 |---|---|---|
-| Parakeet TDT 0.6B v3 | [nvidia/parakeet-tdt-0.6b-v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — © NVIDIA Corporation |
+| Parakeet Ultra | [moondream/parakeet-ultra](https://huggingface.co/moondream/parakeet-ultra), post-trained from Parakeet TDT 0.6B v3 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — © Moondream, NVIDIA Corporation |
+| Parakeet TDT 0.6B v3 (no longer offered, still usable where installed) | [nvidia/parakeet-tdt-0.6b-v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — © NVIDIA Corporation |
 | Nemotron 3.5 ASR Streaming 0.6B | [nvidia/nemotron-3.5-asr-streaming-0.6b](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | [OpenMDW-1.1](https://openmdw.ai/license/1-1) — © NVIDIA Corporation |
 | Whisper tiny / base / small | [openai/whisper](https://github.com/openai/whisper) | MIT (code and weights on GitHub; Apache-2.0 on the Hugging Face model cards) — © OpenAI |
 
@@ -145,7 +152,7 @@ conversion.
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Speech recognition runtime | Apache-2.0 — © Xiaomi Corporation and contributors |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) (via sherpa-onnx) | Neural network inference | MIT — © Microsoft Corporation |
 | [Flutter](https://flutter.dev) | App framework | BSD-3-Clause — © The Flutter Authors |
-| Dart packages: `record`, `path_provider`, `shared_preferences`, `path`, `crypto`, `wakelock_plus` | Recording, storage, hashing, wakelock | BSD-3-Clause |
+| Dart packages: `record`, `path_provider`, `shared_preferences`, `path`, `crypto`, `wakelock_plus`, `share_plus` | Recording, storage, hashing, wakelock, sharing | BSD-3-Clause |
 | Dart packages: `dio`, `cupertino_icons` | HTTP downloads, icons | MIT |
 
 All of these licenses allow redistribution in source and binary form as long

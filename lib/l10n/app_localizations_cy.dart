@@ -48,6 +48,9 @@ class AppLocalizationsCy extends AppLocalizations {
   String get copy => 'Copïo';
 
   @override
+  String get share => 'Rhannu';
+
+  @override
   String get record => 'Recordio';
 
   @override
@@ -108,6 +111,22 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get download => 'Lawrlwytho';
+
+  @override
+  String get modelUpgradeTitle => 'Model lleferydd newydd ar gael';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return 'Mae $newModel yn disodli $oldModel. Maint y lawrlwythiad yw $size MB. Bydd $oldModel yn dal i weithio tan hynny ac yna\'n cael ei ddileu. Gorau dros Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Yn nes ymlaen';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Wedi\'i ddisodli gan $newModel. Gelli di ddal i\'w ddefnyddio, ond ar ôl ei ddileu ni fydd modd ei lawrlwytho eto.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Adnabod lleferydd gyda sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) a Whisper (OpenAI, MIT).';
+      'Adnabod lleferydd gyda sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) a Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

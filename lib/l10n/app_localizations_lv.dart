@@ -48,6 +48,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get copy => 'Kopēt';
 
   @override
+  String get share => 'Kopīgot';
+
+  @override
   String get record => 'Ierakstīt';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get download => 'Lejupielādēt';
+
+  @override
+  String get modelUpgradeTitle => 'Pieejams jauns runas modelis';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel aizstāj $oldModel. Lejupielādes apjoms: $size MB. Līdz tam $oldModel turpina darboties, pēc tam tiek dzēsts. Vislabāk, izmantojot Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Vēlāk';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Aizstāts ar $newModel. Vari turpināt to lietot, taču pēc dzēšanas to vairs nevarēs lejupielādēt.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Runas atpazīšana ar sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) un Whisper (OpenAI, MIT).';
+      'Runas atpazīšana ar sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) un Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

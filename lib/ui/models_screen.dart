@@ -63,10 +63,13 @@ class _ModelsScreenState extends State<ModelsScreen> {
       builder: (context) => AlertDialog(
         title: Text(context.l10n.deleteModelTitle),
         content: Text(
-          context.l10n.deleteModelBody(
-            model.displayName,
-            megabytes(model.totalSizeBytes),
-          ),
+          [
+            context.l10n.deleteModelBody(
+              model.displayName,
+              megabytes(model.totalSizeBytes),
+            ),
+            if (model.replacedBy != null) _retiredNote(context, model),
+          ].join('\n\n'),
         ),
         actions: [
           TextButton(
@@ -110,13 +113,22 @@ class _ModelsScreenState extends State<ModelsScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                for (final model in kModelCatalog)
+                // Retired models only show up while they're still installed.
+                for (final model in [
+                  ...kModelCatalog,
+                  ...kRetiredModels.where(
+                    (m) => scope.modelManager.downloadedIds.contains(m.id),
+                  ),
+                ])
                   _ModelRow(
                     model: model,
                     installed: scope.modelManager.downloadedIds.contains(
                       model.id,
                     ),
-                    busy: _busyId == model.id,
+                    // The upgrade card on the start screen downloads, too.
+                    busy:
+                        _busyId == model.id ||
+                        scope.modelManager.isDownloading(model),
                     progress: _busyId == model.id ? _progress : null,
                     onDownload: () => _download(model),
                     onCancel: () => scope.modelManager.cancelDownload(model),
@@ -133,6 +145,9 @@ class _ModelsScreenState extends State<ModelsScreen> {
     );
   }
 }
+
+String _retiredNote(BuildContext context, ModelSpec model) =>
+    context.l10n.modelRetiredNote(replacementFor(model).displayName);
 
 class _ModelRow extends StatelessWidget {
   const _ModelRow({
@@ -181,7 +196,11 @@ class _ModelRow extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(modelDescription(context.l10n, model)),
+            Text(
+              model.replacedBy == null
+                  ? modelDescription(context.l10n, model)
+                  : _retiredNote(context, model),
+            ),
             const SizedBox(height: 4),
             Text(
               context.l10n.sizeMb(megabytes(model.totalSizeBytes)),

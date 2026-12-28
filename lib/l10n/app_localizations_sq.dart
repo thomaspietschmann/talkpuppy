@@ -48,6 +48,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get copy => 'Kopjo';
 
   @override
+  String get share => 'Ndaj';
+
+  @override
   String get record => 'Regjistro';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get download => 'Shkarko';
+
+  @override
+  String get modelUpgradeTitle => 'Model i ri i të folurit në dispozicion';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel zëvendëson $oldModel. Shkarkimi është $size MB. $oldModel vazhdon të punojë deri atëherë dhe më pas fshihet. Më mirë me Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Më vonë';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Zëvendësuar nga $newModel. Mund ta përdorësh ende, por pasi të fshihet nuk mund të shkarkohet më.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -231,7 +250,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Njohja e të folurit me sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) dhe Whisper (OpenAI, MIT).';
+      'Njohja e të folurit me sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) dhe Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

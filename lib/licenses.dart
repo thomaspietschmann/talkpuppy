@@ -19,6 +19,19 @@ void registerModelLicenses() {
       _mit('Copyright (c) 2022 OpenAI'),
     );
     yield const LicenseEntryWithLineBreaks(
+      ['Parakeet Ultra (Moondream)'],
+      'Parakeet Ultra by Moondream, a post-trained version of Parakeet TDT '
+      '0.6B v3 by NVIDIA Corporation\n'
+      'https://huggingface.co/moondream/parakeet-ultra\n'
+      'https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3\n\n'
+      'Licensed under the Creative Commons Attribution 4.0 International '
+      'License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/\n\n'
+      'Talkpuppy uses the int8-quantized ONNX conversion published at '
+      'https://huggingface.co/csukuangfj/'
+      'sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8. No further changes '
+      'were made to the model.',
+    );
+    yield const LicenseEntryWithLineBreaks(
       ['Parakeet TDT 0.6B v3 (NVIDIA)'],
       'Parakeet TDT 0.6B v3 by NVIDIA Corporation\n'
       'https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3\n\n'

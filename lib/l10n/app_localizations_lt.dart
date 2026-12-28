@@ -48,6 +48,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get copy => 'Kopijuoti';
 
   @override
+  String get share => 'Bendrinti';
+
+  @override
   String get record => 'Įrašyti';
 
   @override
@@ -108,6 +111,22 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get download => 'Atsisiųsti';
+
+  @override
+  String get modelUpgradeTitle => 'Yra naujas kalbos modelis';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel pakeičia $oldModel. Atsisiuntimo dydis: $size MB. Iki tol $oldModel veikia toliau, o paskui ištrinamas. Geriausia per „Wi-Fi“.';
+  }
+
+  @override
+  String get later => 'Vėliau';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Pakeistas modeliu $newModel. Gali naudoti toliau, bet ištrynus jo nebebus galima atsisiųsti.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Kalbos atpažinimas naudojant sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ir Whisper (OpenAI, MIT).';
+      'Kalbos atpažinimas naudojant sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ir Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

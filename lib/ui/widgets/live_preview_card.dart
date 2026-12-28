@@ -24,16 +24,25 @@ class _LivePreviewCardState extends State<LivePreviewCard> {
   final _scrollController = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    // Continuing a recording: start at the end of the existing text.
+    if (widget.previousText.isNotEmpty) _showEnd();
+  }
+
+  @override
   void didUpdateWidget(LivePreviewCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.text != widget.text) {
-      // Keep the newest words in view.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scrollController.hasClients) {
-          _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
-        }
-      });
-    }
+    // Keep the newest words in view.
+    if (oldWidget.text != widget.text) _showEnd();
+  }
+
+  void _showEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      }
+    });
   }
 
   @override

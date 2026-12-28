@@ -48,6 +48,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get copy => 'Copia';
 
   @override
+  String get share => 'Comparteix';
+
+  @override
   String get record => 'Grava';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get download => 'Baixa';
+
+  @override
+  String get modelUpgradeTitle => 'Nou model de veu disponible';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel substitueix $oldModel. La baixada és de $size MB. $oldModel continua funcionant fins aleshores i després se suprimeix. Millor amb Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Més tard';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Substituït per $newModel. Pots continuar fent-lo servir, però un cop suprimit no es podrà tornar a baixar.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -232,7 +251,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Reconeixement de veu amb sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) i Whisper (OpenAI, MIT).';
+      'Reconeixement de veu amb sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) i Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

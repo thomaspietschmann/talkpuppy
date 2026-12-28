@@ -48,6 +48,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get copy => 'Kopiera';
 
   @override
+  String get share => 'Dela';
+
+  @override
   String get record => 'Spela in';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get download => 'Ladda ner';
+
+  @override
+  String get modelUpgradeTitle => 'Ny talmodell tillgänglig';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel ersätter $oldModel. Nedladdningen är $size MB. $oldModel fungerar fram till dess och raderas sedan. Helst via wifi.';
+  }
+
+  @override
+  String get later => 'Senare';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Ersatt av $newModel. Du kan fortsätta använda den, men efter radering kan den inte laddas ner igen.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Taligenkänning med sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) och Whisper (OpenAI, MIT).';
+      'Taligenkänning med sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) och Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

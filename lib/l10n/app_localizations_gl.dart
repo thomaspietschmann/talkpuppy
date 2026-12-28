@@ -48,6 +48,9 @@ class AppLocalizationsGl extends AppLocalizations {
   String get copy => 'Copiar';
 
   @override
+  String get share => 'Compartir';
+
+  @override
   String get record => 'Gravar';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get download => 'Descargar';
+
+  @override
+  String get modelUpgradeTitle => 'Novo modelo de voz dispoñible';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel substitúe a $oldModel. A descarga ocupa $size MB. $oldModel segue funcionando ata entón e despois elimínase. Mellor con wifi.';
+  }
+
+  @override
+  String get later => 'Máis tarde';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Substituído por $newModel. Podes seguir usándoo, pero unha vez eliminado non se poderá descargar de novo.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -232,7 +251,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Recoñecemento de voz con sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) e Whisper (OpenAI, MIT).';
+      'Recoñecemento de voz con sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) e Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

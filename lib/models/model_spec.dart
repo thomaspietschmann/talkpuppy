@@ -40,6 +40,7 @@ class ModelSpec {
     required this.files,
     required this.languages,
     required this.recommendedRamGb,
+    this.replacedBy,
     this.supportsForcedLanguage = false,
   });
 
@@ -66,6 +67,9 @@ class ModelSpec {
   /// Rough device RAM recommendation, used to pick a sensible default in
   /// onboarding.
   final int recommendedRamGb;
+
+  /// Set on retired models: the id of the model that takes its place.
+  final String? replacedBy;
 
   int get totalSizeBytes => files.fold(0, (sum, f) => sum + f.sizeBytes);
 

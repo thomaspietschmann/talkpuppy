@@ -15,6 +15,7 @@ import 'retranscribe_sheet.dart';
 import 'settings_sheet.dart';
 import 'widgets/history_list.dart';
 import 'widgets/live_preview_card.dart';
+import 'widgets/model_upgrade_card.dart';
 import 'widgets/brand_mark.dart';
 import 'widgets/record_button.dart';
 import 'widgets/transcript_card.dart';
@@ -146,6 +147,7 @@ class _HomeContentState extends State<_HomeContent> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                     children: [
+                      const ModelUpgradeCard(),
                       if (_shortcutOn) const _ShortcutHint(),
                       if (controller.error != null)
                         _ErrorBanner(
@@ -181,6 +183,9 @@ class _HomeContentState extends State<_HomeContent> {
                         ),
                       const SizedBox(height: 16),
                       HistoryList(
+                        // Keeps expanded items when a banner above it
+                        // appears or goes away.
+                        key: const ValueKey('history'),
                         recordings: scope.historyStore.recordings,
                         editable: !controller.isBusy,
                         onTapCopy: controller.copyToClipboard,
@@ -219,7 +224,7 @@ class _ModelChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = ControllerScope.of(context);
     final settings = scope.settings;
-    final installed = kModelCatalog
+    final installed = kKnownModels
         .where((m) => scope.modelManager.downloadedIds.contains(m.id))
         .toList();
     final current = settings.selectedModelId != null

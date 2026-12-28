@@ -48,6 +48,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get copy => 'Kopyala';
 
   @override
+  String get share => 'Paylaş';
+
+  @override
   String get record => 'Kayıt yap';
 
   @override
@@ -108,6 +111,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get download => 'İndir';
+
+  @override
+  String get modelUpgradeTitle => 'Yeni konuşma modeli mevcut';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return '$newModel, $oldModel modelinin yerini alıyor. İndirme boyutu $size MB. $oldModel o zamana kadar çalışmaya devam eder, ardından silinir. Tercihen Wi-Fi üzerinden.';
+  }
+
+  @override
+  String get later => 'Daha sonra';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Yerini $newModel aldı. Kullanmaya devam edebilirsin, ancak silindikten sonra yeniden indirilemez.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -229,7 +248,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ve Whisper (OpenAI, MIT) ile konuşma tanıma.';
+      'sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) ve Whisper (OpenAI, MIT) ile konuşma tanıma.';
 
   @override
   String get licensesIntro =>

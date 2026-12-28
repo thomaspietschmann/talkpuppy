@@ -48,6 +48,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get copy => 'Αντιγραφή';
 
   @override
+  String get share => 'Κοινοποίηση';
+
+  @override
   String get record => 'Εγγραφή';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get download => 'Λήψη';
+
+  @override
+  String get modelUpgradeTitle => 'Διαθέσιμο νέο μοντέλο ομιλίας';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return 'Το $newModel αντικαθιστά το $oldModel. Η λήψη είναι $size MB. Το $oldModel συνεχίζει να λειτουργεί μέχρι τότε και μετά διαγράφεται. Καλύτερα μέσω Wi-Fi.';
+  }
+
+  @override
+  String get later => 'Αργότερα';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Αντικαταστάθηκε από το $newModel. Μπορείς να συνεχίσεις να το χρησιμοποιείς, αλλά μετά τη διαγραφή δεν θα είναι δυνατή η εκ νέου λήψη του.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Αναγνώριση ομιλίας με sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) και Whisper (OpenAI, MIT).';
+      'Αναγνώριση ομιλίας με sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) και Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

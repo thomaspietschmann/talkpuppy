@@ -48,6 +48,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get copy => 'Másolás';
 
   @override
+  String get share => 'Megosztás';
+
+  @override
   String get record => 'Felvétel';
 
   @override
@@ -109,6 +112,22 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get download => 'Letöltés';
+
+  @override
+  String get modelUpgradeTitle => 'Új beszédmodell érhető el';
+
+  @override
+  String modelUpgradeBody(String newModel, String oldModel, int size) {
+    return 'A(z) $newModel leváltja ezt: $oldModel. A letöltés mérete $size MB. A(z) $oldModel addig tovább működik, utána törlődik. Lehetőleg Wi-Fi-n keresztül.';
+  }
+
+  @override
+  String get later => 'Később';
+
+  @override
+  String modelRetiredNote(String newModel) {
+    return 'Felváltotta: $newModel. Továbbra is használhatod, de törlés után már nem tölthető le újra.';
+  }
 
   @override
   String downloadFailed(String error) {
@@ -230,7 +249,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get licensesLegalese =>
-      'Beszédfelismerés: sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) és Whisper (OpenAI, MIT).';
+      'Beszédfelismerés: sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) és Whisper (OpenAI, MIT).';
 
   @override
   String get licensesIntro =>

@@ -19,6 +19,7 @@ import 'services/transcriber_service.dart';
 import 'services/vad_asset.dart';
 import 'state/app_controller.dart';
 import 'state/controller_scope.dart';
+import 'state/model_upgrade_controller.dart';
 
 /// How long a history entry is kept before it's purged automatically.
 const Duration kHistoryRetention = Duration(days: 3);
@@ -84,6 +85,12 @@ class _BootstrapAppState extends State<_BootstrapApp> {
         vadModelPath: vadModelPath,
       );
       await controller.init();
+      final modelUpgrades = ModelUpgradeController(
+        controller: controller,
+        settings: settings,
+        modelManager: modelManager,
+      );
+      await modelUpgrades.reconcile();
       if (Platform.isAndroid) {
         await _attachFloatingButton(
           controller: controller,
@@ -115,6 +122,7 @@ class _BootstrapAppState extends State<_BootstrapApp> {
           settings: settings,
           historyStore: historyStore,
           modelManager: modelManager,
+          modelUpgrades: modelUpgrades,
           child: const TalkpuppyApp(),
         );
       });

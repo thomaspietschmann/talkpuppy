@@ -19,6 +19,7 @@
   "cancel": "Cancel",
   "delete": "Delete",
   "copy": "Copy",
+  "share": "Share",
   "record": "Record",
   "@record": {
     "description": "Label under the big microphone button when idle."
@@ -70,6 +71,30 @@
   },
   "downloadAndStart": "Download and get started",
   "download": "Download",
+  "modelUpgradeTitle": "New speech model available",
+  "modelUpgradeBody": "{newModel} replaces {oldModel}. The download is {size} MB. {oldModel} keeps working until then and is deleted afterwards. Best done over Wi-Fi.",
+  "@modelUpgradeBody": {
+    "placeholders": {
+      "newModel": {
+        "type": "String"
+      },
+      "oldModel": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "later": "Later",
+  "modelRetiredNote": "Replaced by {newModel}. You can keep using it, but once deleted it can't be downloaded again.",
+  "@modelRetiredNote": {
+    "placeholders": {
+      "newModel": {
+        "type": "String"
+      }
+    }
+  },
   "downloadFailed": "Download failed: {error}",
   "@downloadFailed": {
     "placeholders": {
@@ -124,7 +149,7 @@
   "defaultLanguageHint": "Used by Whisper and Nemotron; Parakeet always detects the language automatically.",
   "licensesTitle": "Licenses",
   "licensesSubtitle": "Software and models used",
-  "licensesLegalese": "Speech recognition with sherpa-onnx, Parakeet (NVIDIA, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) and Whisper (OpenAI, MIT).",
+  "licensesLegalese": "Speech recognition with sherpa-onnx, Parakeet (NVIDIA/Moondream, CC BY 4.0), Nemotron (NVIDIA, OpenMDW 1.1) and Whisper (OpenAI, MIT).",
   "licensesIntro": "Talkpuppy is built on open-source software and openly licensed speech models.",
   "licensesSpeechModels": "Speech models",
   "licensesSoftware": "Software",
