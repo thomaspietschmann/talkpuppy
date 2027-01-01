@@ -338,4 +338,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nincs elég tárhely a(z) $model számára.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Hangbillentyűzet';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Be van kapcsolva. A saját billentyűzetéről válthat rá.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Ki van kapcsolva. Koppintson a bekapcsoláshoz a rendszerbeállításokban.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktáljon a billentyűzetről';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Kapcsolja be a Talkpuppyt hangbillentyűzetként, és a HeliBoard, a FlorisBoard vagy más kompatibilis billentyűzetek mikrofonbillentyűje megnyitja. Az Android figyelmeztet, hogy bármely billentyűzet gyűjtheti a beírt szöveget. A Talkpuppy csak a kurzor melletti karaktereket olvassa, a helyes szóközök miatt.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Bekapcsolás';
 }

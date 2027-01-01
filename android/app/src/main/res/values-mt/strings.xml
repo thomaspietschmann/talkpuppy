@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Il-mudell tad-diskors ma setax jitgħabba.</string>
     <string name="overlay_error_transcription">It-traskrizzjoni falliet.</string>
     <string name="overlay_error_startup">Talkpuppy ma setax jibda r-reġistrazzjoni. Erġa\' pprova.</string>
+    <string name="overlay_error_busy">Talkpuppy huwa okkupat b\'reġistrazzjoni oħra.</string>
+    <string name="panel_tap_to_speak">Tektek biex titkellem</string>
+    <string name="panel_listening">Qed nisma\'… tektek biex tieqaf</string>
+    <string name="panel_transcribing">Qed jittraskrivi…</string>
+    <string name="panel_back_to_keyboard">Lura għat-tastiera</string>
+    <string name="panel_open_app">Iftaħ Talkpuppy</string>
+    <string name="voice_input_label">Input bil-vuċi</string>
 </resources>

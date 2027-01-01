@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Řečový model se nepodařilo načíst.</string>
     <string name="overlay_error_transcription">Přepis se nezdařil.</string>
     <string name="overlay_error_startup">Talkpuppy nemohl spustit nahrávání. Zkus to znovu.</string>
+    <string name="overlay_error_busy">Talkpuppy je zaneprázdněný jiným nahráváním.</string>
+    <string name="panel_tap_to_speak">Klepněte a mluvte</string>
+    <string name="panel_listening">Poslouchám… klepnutím zastavíte</string>
+    <string name="panel_transcribing">Přepisování…</string>
+    <string name="panel_back_to_keyboard">Zpět na klávesnici</string>
+    <string name="panel_open_app">Otevřít Talkpuppy</string>
+    <string name="voice_input_label">Hlasový vstup</string>
 </resources>

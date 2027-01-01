@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Govornega modela ni bilo mogoče naložiti.</string>
     <string name="overlay_error_transcription">Prepis ni uspel.</string>
     <string name="overlay_error_startup">Talkpuppy ni mogel začeti snemanja. Poskusi znova.</string>
+    <string name="overlay_error_busy">Talkpuppy je zaseden z drugim snemanjem.</string>
+    <string name="panel_tap_to_speak">Tapnite in govorite</string>
+    <string name="panel_listening">Poslušam… tapnite za ustavitev</string>
+    <string name="panel_transcribing">Prepisovanje…</string>
+    <string name="panel_back_to_keyboard">Nazaj na tipkovnico</string>
+    <string name="panel_open_app">Odpri Talkpuppy</string>
+    <string name="voice_input_label">Glasovni vnos</string>
 </resources>

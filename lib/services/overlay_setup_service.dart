@@ -42,6 +42,18 @@ class OverlaySetupService {
   static Future<void> requestNotificationPermission() =>
       _call('requestNotificationPermission');
 
+  /// Whether the voice keyboard is turned on in the system settings.
+  static Future<bool> isImeEnabled() async {
+    if (!isSupported) return false;
+    try {
+      return await _channel.invokeMethod<bool>('isImeEnabled') ?? false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  static Future<void> openImeSettings() => _call('openImeSettings');
+
   /// Sends the app to the background, where the floating button takes over.
   static Future<void> minimizeApp() => _call('minimizeApp');
 

@@ -92,5 +92,11 @@
   "downloadNetworkError": "Niðurhal mistókst. Athugaðu nettenginguna og reyndu aftur.",
   "downloadNotModelFile": "Þjónninn skilaði ekki líkanaskrá (kannski innskráningarsíðu fyrir Wi-Fi). Athugaðu netið og reyndu aftur.",
   "downloadCorrupt": "Skráin {file} sem var sótt er skemmd. Reyndu aftur.",
-  "downloadNoSpace": "Ekki nægt geymslupláss fyrir {model}."
+  "downloadNoSpace": "Ekki nægt geymslupláss fyrir {model}.",
+  "voiceKeyboardTitle": "Raddlyklaborð",
+  "voiceKeyboardOn": "Kveikt. Skiptu yfir í það úr lyklaborðinu þínu.",
+  "voiceKeyboardOff": "Slökkt. Ýttu til að kveikja á því í kerfisstillingum.",
+  "voiceKeyboardHintTitle": "Lestu inn af lyklaborðinu",
+  "voiceKeyboardHintBody": "Kveiktu á Talkpuppy sem raddlyklaborði, þá opnar hljóðnemalykillinn í HeliBoard, FlorisBoard eða öðrum samhæfum lyklaborðum það. Android varar við því að hvaða lyklaborð sem er geti safnað því sem þú skrifar. Talkpuppy les aðeins stafina við bendilinn til að bilin verði rétt.",
+  "voiceKeyboardTurnOn": "Kveikja"
 }

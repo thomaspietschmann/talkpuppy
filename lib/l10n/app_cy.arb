@@ -92,5 +92,11 @@
   "downloadNetworkError": "Methodd y lawrlwytho. Gwiria dy gysylltiad rhyngrwyd a rho gynnig arall arni.",
   "downloadNotModelFile": "Ni anfonodd y gweinydd ffeil model (tudalen mewngofnodi Wi-Fi efallai). Gwiria dy rwydwaith a rho gynnig arall arni.",
   "downloadCorrupt": "Mae'r ffeil {file} a lawrlwythwyd wedi'i llygru. Rho gynnig arall arni.",
-  "downloadNoSpace": "Dim digon o le storio ar gyfer {model}."
+  "downloadNoSpace": "Dim digon o le storio ar gyfer {model}.",
+  "voiceKeyboardTitle": "Bysellfwrdd llais",
+  "voiceKeyboardOn": "Ymlaen. Newidiwch iddo o'ch bysellfwrdd.",
+  "voiceKeyboardOff": "I ffwrdd. Tapiwch i'w droi ymlaen yng ngosodiadau'r system.",
+  "voiceKeyboardHintTitle": "Arddweud o'ch bysellfwrdd",
+  "voiceKeyboardHintBody": "Trowch Talkpuppy ymlaen fel bysellfwrdd llais, a bydd y fysell meic yn HeliBoard, FlorisBoard neu fysellfyrddau cydnaws eraill yn ei agor. Mae Android yn rhybuddio y gall unrhyw fysellfwrdd gasglu'r hyn rydych yn ei deipio. Dim ond y nodau wrth ymyl y cyrchwr y mae Talkpuppy yn eu darllen, i gael y bylchau'n iawn.",
+  "voiceKeyboardTurnOn": "Troi ymlaen"
 }

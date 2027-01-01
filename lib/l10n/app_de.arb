@@ -92,5 +92,11 @@
   "downloadNetworkError": "Download fehlgeschlagen. Bitte prüfe deine Internetverbindung und versuche es erneut.",
   "downloadNotModelFile": "Der Server hat keine Modelldatei geliefert (vielleicht eine WLAN-Anmeldeseite). Bitte prüfe dein Netzwerk und versuche es erneut.",
   "downloadCorrupt": "Die heruntergeladene Datei {file} ist beschädigt. Bitte versuche es erneut.",
-  "downloadNoSpace": "Nicht genug Speicherplatz für {model}."
+  "downloadNoSpace": "Nicht genug Speicherplatz für {model}.",
+  "voiceKeyboardTitle": "Sprachtastatur",
+  "voiceKeyboardOn": "Ein. Wechsle von deiner Tastatur aus dorthin.",
+  "voiceKeyboardOff": "Aus. Tippe, um sie in den Systemeinstellungen einzuschalten.",
+  "voiceKeyboardHintTitle": "Über die Tastatur diktieren",
+  "voiceKeyboardHintBody": "Schalte Talkpuppy als Sprachtastatur ein, dann öffnet die Mikrofontaste in HeliBoard, FlorisBoard oder anderen kompatiblen Tastaturen Talkpuppy. Android warnt, dass jede Tastatur mitlesen kann, was du tippst. Talkpuppy liest nur die Zeichen direkt am Cursor, um die Leerzeichen richtig zu setzen.",
+  "voiceKeyboardTurnOn": "Einschalten"
 }

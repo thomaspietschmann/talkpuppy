@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Puhemallin lataaminen epäonnistui.</string>
     <string name="overlay_error_transcription">Litterointi epäonnistui.</string>
     <string name="overlay_error_startup">Talkpuppy ei voinut aloittaa tallennusta. Yritä uudelleen.</string>
+    <string name="overlay_error_busy">Talkpuppy on varattu toiseen äänitykseen.</string>
+    <string name="panel_tap_to_speak">Napauta ja puhu</string>
+    <string name="panel_listening">Kuunnellaan… lopeta napauttamalla</string>
+    <string name="panel_transcribing">Litteroidaan…</string>
+    <string name="panel_back_to_keyboard">Takaisin näppäimistöön</string>
+    <string name="panel_open_app">Avaa Talkpuppy</string>
+    <string name="voice_input_label">Puhesyöte</string>
 </resources>

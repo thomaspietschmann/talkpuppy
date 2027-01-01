@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Het spraakmodel kon niet worden geladen.</string>
     <string name="overlay_error_transcription">Transcriptie mislukt.</string>
     <string name="overlay_error_startup">Talkpuppy kon de opname niet starten. Probeer het opnieuw.</string>
+    <string name="overlay_error_busy">Talkpuppy is bezig met een andere opname.</string>
+    <string name="panel_tap_to_speak">Tik om te spreken</string>
+    <string name="panel_listening">Luisteren… tik om te stoppen</string>
+    <string name="panel_transcribing">Transcriberen…</string>
+    <string name="panel_back_to_keyboard">Terug naar toetsenbord</string>
+    <string name="panel_open_app">Talkpuppy openen</string>
+    <string name="voice_input_label">Spraakinvoer</string>
 </resources>

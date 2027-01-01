@@ -92,5 +92,11 @@
   "downloadNetworkError": "Lejupielāde neizdevās. Pārbaudi interneta savienojumu un mēģini vēlreiz.",
   "downloadNotModelFile": "Serveris neatgrieza modeļa failu (iespējams, Wi-Fi pieteikšanās lapu). Pārbaudi tīklu un mēģini vēlreiz.",
   "downloadCorrupt": "Lejupielādētais fails {file} ir bojāts. Mēģini vēlreiz.",
-  "downloadNoSpace": "Nepietiek vietas modelim {model}."
+  "downloadNoSpace": "Nepietiek vietas modelim {model}.",
+  "voiceKeyboardTitle": "Balss tastatūra",
+  "voiceKeyboardOn": "Ieslēgta. Pārslēdzieties uz to no savas tastatūras.",
+  "voiceKeyboardOff": "Izslēgta. Pieskarieties, lai ieslēgtu sistēmas iestatījumos.",
+  "voiceKeyboardHintTitle": "Diktējiet no tastatūras",
+  "voiceKeyboardHintBody": "Ieslēdziet Talkpuppy kā balss tastatūru, un to atvērs mikrofona taustiņš HeliBoard, FlorisBoard vai citās saderīgās tastatūrās. Android brīdina, ka jebkura tastatūra var vākt jūsu rakstīto. Talkpuppy lasa tikai rakstzīmes blakus kursoram, lai pareizi saliktu atstarpes.",
+  "voiceKeyboardTurnOn": "Ieslēgt"
 }

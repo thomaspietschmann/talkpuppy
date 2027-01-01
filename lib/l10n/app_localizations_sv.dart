@@ -338,4 +338,24 @@ class AppLocalizationsSv extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Inte tillräckligt med lagringsutrymme för $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Rösttangentbord';
+
+  @override
+  String get voiceKeyboardOn => 'På. Byt till det från ditt tangentbord.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Av. Tryck för att slå på det i systeminställningarna.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktera från tangentbordet';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Slå på Talkpuppy som rösttangentbord, så öppnar mikrofonknappen i HeliBoard, FlorisBoard eller andra kompatibla tangentbord det. Android varnar för att alla tangentbord kan samla in det du skriver. Talkpuppy läser bara tecknen intill markören för att mellanslagen ska bli rätt.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Slå på';
 }

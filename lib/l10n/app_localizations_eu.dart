@@ -338,4 +338,24 @@ class AppLocalizationsEu extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Ez dago leku nahikorik $model gordetzeko.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Ahots-teklatua';
+
+  @override
+  String get voiceKeyboardOn => 'Aktibatuta. Aldatu hartara zure teklatutik.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Desaktibatuta. Sakatu sistemaren ezarpenetan aktibatzeko.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktatu teklatutik';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Aktibatu Talkpuppy ahots-teklatu gisa, eta HeliBoard, FlorisBoard edo beste teklatu bateragarrietako mikrofono-teklak irekiko du. Android-ek ohartarazten du edozein teklatuk idazten duzuna bil dezakeela. Talkpuppy-k kurtsorearen ondoko karaktereak soilik irakurtzen ditu, tarteak ondo jartzeko.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Aktibatu';
 }

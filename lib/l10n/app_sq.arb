@@ -92,5 +92,11 @@
   "downloadNetworkError": "Shkarkimi dështoi. Kontrollo lidhjen me internetin dhe provo sërish.",
   "downloadNotModelFile": "Serveri nuk ktheu skedar modeli (ndoshta një faqe hyrjeje Wi-Fi). Kontrollo rrjetin dhe provo sërish.",
   "downloadCorrupt": "Skedari i shkarkuar {file} është i dëmtuar. Provo sërish.",
-  "downloadNoSpace": "Nuk ka hapësirë të mjaftueshme për {model}."
+  "downloadNoSpace": "Nuk ka hapësirë të mjaftueshme për {model}.",
+  "voiceKeyboardTitle": "Tastierë me zë",
+  "voiceKeyboardOn": "Aktive. Kalo te ajo nga tastiera jote.",
+  "voiceKeyboardOff": "Joaktive. Prek për ta aktivizuar te cilësimet e sistemit.",
+  "voiceKeyboardHintTitle": "Dikto nga tastiera",
+  "voiceKeyboardHintBody": "Aktivizo Talkpuppy si tastierë me zë dhe tasti i mikrofonit në HeliBoard, FlorisBoard ose tastiera të tjera të përputhshme do ta hapë. Android paralajmëron se çdo tastierë mund të mbledhë atë që shkruan. Talkpuppy lexon vetëm shkronjat pranë kursorit, për t'i vendosur mirë hapësirat.",
+  "voiceKeyboardTurnOn": "Aktivizo"
 }

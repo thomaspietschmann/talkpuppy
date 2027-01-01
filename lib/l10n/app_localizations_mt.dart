@@ -339,4 +339,24 @@ class AppLocalizationsMt extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'M\'hemmx biżżejjed spazju għal $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Tastiera bil-vuċi';
+
+  @override
+  String get voiceKeyboardOn => 'Mixgħula. Aqleb għaliha mit-tastiera tiegħek.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Mitfija. Tektek biex tixgħelha fis-settings tas-sistema.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Iddetta mit-tastiera';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Ixgħel Talkpuppy bħala tastiera bil-vuċi, u l-buttuna tal-mikrofonu f\'HeliBoard, FlorisBoard jew tastieri kompatibbli oħra tiftħu. Android iwissi li kull tastiera tista\' tiġbor dak li tikteb. Talkpuppy jaqra biss il-karattri ħdejn il-cursor, biex ipoġġi l-ispazji sew.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Ixgħel';
 }

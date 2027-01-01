@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Impossibile caricare il modello vocale.</string>
     <string name="overlay_error_transcription">Trascrizione non riuscita.</string>
     <string name="overlay_error_startup">Talkpuppy non è riuscito ad avviare la registrazione. Riprova.</string>
+    <string name="overlay_error_busy">Talkpuppy è occupato con un\'altra registrazione.</string>
+    <string name="panel_tap_to_speak">Tocca per parlare</string>
+    <string name="panel_listening">In ascolto… tocca per fermare</string>
+    <string name="panel_transcribing">Trascrizione…</string>
+    <string name="panel_back_to_keyboard">Torna alla tastiera</string>
+    <string name="panel_open_app">Apri Talkpuppy</string>
+    <string name="voice_input_label">Digitazione vocale</string>
 </resources>

@@ -92,5 +92,11 @@
   "downloadNetworkError": "A letöltés sikertelen. Ellenőrizd az internetkapcsolatot, és próbáld újra.",
   "downloadNotModelFile": "A szerver nem modellfájlt küldött (talán egy Wi-Fi bejelentkezési oldalt). Ellenőrizd a hálózatot, és próbáld újra.",
   "downloadCorrupt": "A letöltött {file} fájl sérült. Próbáld újra.",
-  "downloadNoSpace": "Nincs elég tárhely a(z) {model} számára."
+  "downloadNoSpace": "Nincs elég tárhely a(z) {model} számára.",
+  "voiceKeyboardTitle": "Hangbillentyűzet",
+  "voiceKeyboardOn": "Be van kapcsolva. A saját billentyűzetéről válthat rá.",
+  "voiceKeyboardOff": "Ki van kapcsolva. Koppintson a bekapcsoláshoz a rendszerbeállításokban.",
+  "voiceKeyboardHintTitle": "Diktáljon a billentyűzetről",
+  "voiceKeyboardHintBody": "Kapcsolja be a Talkpuppyt hangbillentyűzetként, és a HeliBoard, a FlorisBoard vagy más kompatibilis billentyűzetek mikrofonbillentyűje megnyitja. Az Android figyelmeztet, hogy bármely billentyűzet gyűjtheti a beírt szöveget. A Talkpuppy csak a kurzor melletti karaktereket olvassa, a helyes szóközök miatt.",
+  "voiceKeyboardTurnOn": "Bekapcsolás"
 }

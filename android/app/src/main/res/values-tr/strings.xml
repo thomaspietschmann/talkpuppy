@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Konuşma modeli yüklenemedi.</string>
     <string name="overlay_error_transcription">Yazıya dökme başarısız oldu.</string>
     <string name="overlay_error_startup">Talkpuppy kaydı başlatamadı. Tekrar dene.</string>
+    <string name="overlay_error_busy">Talkpuppy başka bir kayıtla meşgul.</string>
+    <string name="panel_tap_to_speak">Konuşmak için dokunun</string>
+    <string name="panel_listening">Dinleniyor… durdurmak için dokunun</string>
+    <string name="panel_transcribing">Yazıya dökülüyor…</string>
+    <string name="panel_back_to_keyboard">Klavyeye dön</string>
+    <string name="panel_open_app">Talkpuppy\'yi aç</string>
+    <string name="voice_input_label">Sesle giriş</string>
 </resources>

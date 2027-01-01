@@ -338,4 +338,24 @@ class AppLocalizationsLt extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nepakanka vietos modeliui $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Balso klaviatūra';
+
+  @override
+  String get voiceKeyboardOn => 'Įjungta. Perjunkite į ją iš savo klaviatūros.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Išjungta. Palieskite, kad įjungtumėte sistemos nustatymuose.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktuokite iš klaviatūros';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Įjunkite Talkpuppy kaip balso klaviatūrą, ir ją atvers mikrofono klavišas HeliBoard, FlorisBoard ar kitose suderinamose klaviatūrose. Android įspėja, kad bet kuri klaviatūra gali rinkti tai, ką rašote. Talkpuppy skaito tik ženklus šalia žymeklio, kad teisingai sudėtų tarpus.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Įjungti';
 }

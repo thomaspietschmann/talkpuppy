@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Ekki tókst að hlaða talmálslíkaninu.</string>
     <string name="overlay_error_transcription">Umritun mistókst.</string>
     <string name="overlay_error_startup">Talkpuppy gat ekki hafið upptöku. Reyndu aftur.</string>
+    <string name="overlay_error_busy">Talkpuppy er upptekinn við aðra upptöku.</string>
+    <string name="panel_tap_to_speak">Ýttu til að tala</string>
+    <string name="panel_listening">Hlusta… ýttu til að stöðva</string>
+    <string name="panel_transcribing">Skrifa upp…</string>
+    <string name="panel_back_to_keyboard">Til baka í lyklaborðið</string>
+    <string name="panel_open_app">Opna Talkpuppy</string>
+    <string name="voice_input_label">Raddinnsláttur</string>
 </resources>

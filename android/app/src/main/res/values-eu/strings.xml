@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Ezin izan da kargatu hizketa-eredua.</string>
     <string name="overlay_error_transcription">Transkripzioak huts egin du.</string>
     <string name="overlay_error_startup">Talkpuppy-k ezin izan du grabaketa hasi. Saiatu berriro.</string>
+    <string name="overlay_error_busy">Talkpuppy beste grabazio batekin lanpetuta dago.</string>
+    <string name="panel_tap_to_speak">Sakatu hitz egiteko</string>
+    <string name="panel_listening">Entzuten… sakatu gelditzeko</string>
+    <string name="panel_transcribing">Transkribatzen…</string>
+    <string name="panel_back_to_keyboard">Itzuli teklatura</string>
+    <string name="panel_open_app">Ireki Talkpuppy</string>
+    <string name="voice_input_label">Ahots bidezko idazketa</string>
 </resources>

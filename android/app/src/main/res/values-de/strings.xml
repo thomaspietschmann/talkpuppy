@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Das Sprachmodell konnte nicht geladen werden.</string>
     <string name="overlay_error_transcription">Die Transkription ist fehlgeschlagen.</string>
     <string name="overlay_error_startup">Talkpuppy konnte die Aufnahme nicht starten. Bitte versuch es noch einmal.</string>
+    <string name="overlay_error_busy">Talkpuppy ist gerade mit einer anderen Aufnahme beschäftigt.</string>
+    <string name="panel_tap_to_speak">Zum Sprechen tippen</string>
+    <string name="panel_listening">Höre zu … zum Stoppen tippen</string>
+    <string name="panel_transcribing">Transkribiere …</string>
+    <string name="panel_back_to_keyboard">Zurück zur Tastatur</string>
+    <string name="panel_open_app">Talkpuppy öffnen</string>
+    <string name="voice_input_label">Spracheingabe</string>
 </resources>

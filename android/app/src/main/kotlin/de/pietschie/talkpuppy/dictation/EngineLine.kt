@@ -1,4 +1,4 @@
-package de.pietschie.talkpuppy.overlay
+package de.pietschie.talkpuppy.dictation
 
 import android.content.Context
 import android.os.Handler
@@ -7,22 +7,25 @@ import de.pietschie.talkpuppy.TalkpuppyEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * The floating button's line to the app's Dart side (`talkpuppy/overlay`
- * channel on the shared [TalkpuppyEngine]), which records and transcribes
- * with the app's already loaded model. Commands wait until the Dart side is
- * set up: it announces itself with `ready` when it starts after us, and
- * answers a `hello` when it was running before. Main thread only.
+ * The line to the app's Dart side (`talkpuppy/overlay` channel on the
+ * shared [TalkpuppyEngine]), which records and transcribes with the app's
+ * already loaded model. Commands wait until the Dart side is set up: it
+ * announces itself with `ready` when it starts after us, and answers a
+ * `hello` when it was running before. Main thread only.
+ *
+ * One per process (see [DictationSessions]): the channel has a single
+ * message handler.
  */
-class OverlayEngineHost(
+class EngineLine(
     private val context: Context,
     private val onMessage: (method: String, args: Map<String, Any?>) -> Unit,
-) {
+) : DictationLine {
     private val handler = Handler(Looper.getMainLooper())
     private var channel: MethodChannel? = null
     private var ready = false
     private val pending = mutableListOf<Pair<String, Map<String, Any?>>>()
 
-    fun send(method: String, args: Map<String, Any?> = emptyMap()) {
+    override fun send(method: String, args: Map<String, Any?>) {
         ensureChannel()
         if (ready) channel?.invokeMethod(method, args) else pending.add(method to args)
     }
@@ -64,15 +67,6 @@ class OverlayEngineHost(
         val queued = pending.toList()
         pending.clear()
         queued.forEach { (method, args) -> channel?.invokeMethod(method, args) }
-    }
-
-    /** Detaches from the engine (the engine itself lives on). */
-    fun close() {
-        handler.removeCallbacksAndMessages(null)
-        channel?.setMethodCallHandler(null)
-        channel = null
-        ready = false
-        pending.clear()
     }
 
     companion object {

@@ -92,5 +92,11 @@
   "downloadNetworkError": "Lataus epäonnistui. Tarkista internetyhteys ja yritä uudelleen.",
   "downloadNotModelFile": "Palvelin ei palauttanut mallitiedostoa (ehkä Wi-Fi-kirjautumissivu). Tarkista verkkoyhteys ja yritä uudelleen.",
   "downloadCorrupt": "Ladattu tiedosto {file} on vioittunut. Yritä uudelleen.",
-  "downloadNoSpace": "Tallennustila ei riitä mallille {model}."
+  "downloadNoSpace": "Tallennustila ei riitä mallille {model}.",
+  "voiceKeyboardTitle": "Puhenäppäimistö",
+  "voiceKeyboardOn": "Käytössä. Vaihda siihen omasta näppäimistöstäsi.",
+  "voiceKeyboardOff": "Pois käytöstä. Ota käyttöön järjestelmäasetuksissa napauttamalla.",
+  "voiceKeyboardHintTitle": "Sanele näppäimistöltä",
+  "voiceKeyboardHintBody": "Ota Talkpuppy käyttöön puhenäppäimistönä, niin HeliBoardin, FlorisBoardin tai muun yhteensopivan näppäimistön mikrofonipainike avaa sen. Android varoittaa, että mikä tahansa näppäimistö voi kerätä kirjoittamasi tekstin. Talkpuppy lukee vain kohdistimen viereiset merkit, jotta välilyönnit menevät oikein.",
+  "voiceKeyboardTurnOn": "Ota käyttöön"
 }

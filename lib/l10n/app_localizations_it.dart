@@ -339,4 +339,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Spazio di archiviazione insufficiente per $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Tastiera vocale';
+
+  @override
+  String get voiceKeyboardOn => 'Attiva. Passa a questa dalla tua tastiera.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Disattivata. Tocca per attivarla nelle impostazioni di sistema.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Detta dalla tastiera';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Attiva Talkpuppy come tastiera vocale e il tasto microfono di HeliBoard, FlorisBoard o altre tastiere compatibili la aprirà. Android avvisa che qualsiasi tastiera può raccogliere ciò che digiti. Talkpuppy legge solo i caratteri accanto al cursore, per mettere bene gli spazi.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Attiva';
 }

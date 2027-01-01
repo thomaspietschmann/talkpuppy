@@ -92,5 +92,11 @@
   "downloadNetworkError": "Preuzimanje nije uspjelo. Provjeri internetsku vezu i pokušaj ponovno.",
   "downloadNotModelFile": "Poslužitelj nije vratio datoteku modela (možda stranica za prijavu na Wi-Fi). Provjeri mrežu i pokušaj ponovno.",
   "downloadCorrupt": "Preuzeta datoteka {file} je oštećena. Pokušaj ponovno.",
-  "downloadNoSpace": "Nema dovoljno prostora za {model}."
+  "downloadNoSpace": "Nema dovoljno prostora za {model}.",
+  "voiceKeyboardTitle": "Glasovna tipkovnica",
+  "voiceKeyboardOn": "Uključena. Prebacite se na nju sa svoje tipkovnice.",
+  "voiceKeyboardOff": "Isključena. Dodirnite da je uključite u postavkama sustava.",
+  "voiceKeyboardHintTitle": "Diktirajte s tipkovnice",
+  "voiceKeyboardHintBody": "Uključite Talkpuppy kao glasovnu tipkovnicu i otvarat će je tipka mikrofona u HeliBoardu, FlorisBoardu ili drugim kompatibilnim tipkovnicama. Android upozorava da svaka tipkovnica može prikupljati ono što tipkate. Talkpuppy čita samo znakove uz pokazivač, radi ispravnih razmaka.",
+  "voiceKeyboardTurnOn": "Uključi"
 }

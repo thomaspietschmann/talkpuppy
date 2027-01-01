@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Nepavyko įkelti kalbos modelio.</string>
     <string name="overlay_error_transcription">Transkripcija nepavyko.</string>
     <string name="overlay_error_startup">Talkpuppy nepavyko pradėti įrašymo. Bandyk dar kartą.</string>
+    <string name="overlay_error_busy">Talkpuppy užimtas kitu įrašu.</string>
+    <string name="panel_tap_to_speak">Palieskite ir kalbėkite</string>
+    <string name="panel_listening">Klausau… palieskite, kad sustabdytumėte</string>
+    <string name="panel_transcribing">Transkribuojama…</string>
+    <string name="panel_back_to_keyboard">Grįžti į klaviatūrą</string>
+    <string name="panel_open_app">Atidaryti Talkpuppy</string>
+    <string name="voice_input_label">Įvestis balsu</string>
 </resources>

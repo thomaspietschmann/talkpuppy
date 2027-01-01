@@ -337,4 +337,25 @@ class AppLocalizationsHr extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nema dovoljno prostora za $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Glasovna tipkovnica';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Uključena. Prebacite se na nju sa svoje tipkovnice.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Isključena. Dodirnite da je uključite u postavkama sustava.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktirajte s tipkovnice';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Uključite Talkpuppy kao glasovnu tipkovnicu i otvarat će je tipka mikrofona u HeliBoardu, FlorisBoardu ili drugim kompatibilnim tipkovnicama. Android upozorava da svaka tipkovnica može prikupljati ono što tipkate. Talkpuppy čita samo znakove uz pokazivač, radi ispravnih razmaka.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Uključi';
 }

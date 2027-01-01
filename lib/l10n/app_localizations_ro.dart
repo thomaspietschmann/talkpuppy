@@ -338,4 +338,24 @@ class AppLocalizationsRo extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Spațiu de stocare insuficient pentru $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Tastatură vocală';
+
+  @override
+  String get voiceKeyboardOn => 'Activată. Comutați la ea de pe tastatura dvs.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Dezactivată. Atingeți pentru a o activa în setările sistemului.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dictați de la tastatură';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Activați Talkpuppy ca tastatură vocală, iar tasta de microfon din HeliBoard, FlorisBoard sau alte tastaturi compatibile o va deschide. Android avertizează că orice tastatură poate colecta ce tastați. Talkpuppy citește doar caracterele de lângă cursor, pentru a pune corect spațiile.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Activează';
 }

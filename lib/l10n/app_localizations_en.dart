@@ -337,4 +337,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Not enough storage for $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Voice keyboard';
+
+  @override
+  String get voiceKeyboardOn => 'On. Switch to it from your keyboard.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Off. Tap to turn it on in the system settings.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dictate from your keyboard';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Turn Talkpuppy on as a voice keyboard, and the mic key in HeliBoard, FlorisBoard or other compatible keyboards will open it. Android warns that any keyboard can collect what you type. Talkpuppy only reads the characters next to the cursor, to get the spacing right.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Turn on';
 }

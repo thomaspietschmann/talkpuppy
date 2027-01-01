@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Δεν ήταν δυνατή η φόρτωση του μοντέλου ομιλίας.</string>
     <string name="overlay_error_transcription">Η απομαγνητοφώνηση απέτυχε.</string>
     <string name="overlay_error_startup">Το Talkpuppy δεν μπόρεσε να ξεκινήσει την εγγραφή. Δοκίμασε ξανά.</string>
+    <string name="overlay_error_busy">Το Talkpuppy είναι απασχολημένο με άλλη εγγραφή.</string>
+    <string name="panel_tap_to_speak">Πατήστε για να μιλήσετε</string>
+    <string name="panel_listening">Ακούω… πατήστε για διακοπή</string>
+    <string name="panel_transcribing">Μεταγραφή…</string>
+    <string name="panel_back_to_keyboard">Πίσω στο πληκτρολόγιο</string>
+    <string name="panel_open_app">Άνοιγμα Talkpuppy</string>
+    <string name="voice_input_label">Φωνητική εισαγωγή</string>
 </resources>

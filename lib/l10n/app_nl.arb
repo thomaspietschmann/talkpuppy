@@ -92,5 +92,11 @@
   "downloadNetworkError": "Downloaden mislukt. Controleer je internetverbinding en probeer het opnieuw.",
   "downloadNotModelFile": "De server gaf geen modelbestand terug (misschien een wifi-inlogpagina). Controleer je netwerk en probeer het opnieuw.",
   "downloadCorrupt": "Het gedownloade bestand {file} is beschadigd. Probeer het opnieuw.",
-  "downloadNoSpace": "Niet genoeg opslagruimte voor {model}."
+  "downloadNoSpace": "Niet genoeg opslagruimte voor {model}.",
+  "voiceKeyboardTitle": "Spraaktoetsenbord",
+  "voiceKeyboardOn": "Aan. Schakel ernaar over vanaf je toetsenbord.",
+  "voiceKeyboardOff": "Uit. Tik om het aan te zetten in de systeeminstellingen.",
+  "voiceKeyboardHintTitle": "Dicteer vanaf je toetsenbord",
+  "voiceKeyboardHintBody": "Schakel Talkpuppy in als spraaktoetsenbord, dan opent de microfoontoets in HeliBoard, FlorisBoard of andere compatibele toetsenborden het. Android waarschuwt dat elk toetsenbord kan verzamelen wat je typt. Talkpuppy leest alleen de tekens naast de cursor, om de spaties goed te zetten.",
+  "voiceKeyboardTurnOn": "Inschakelen"
 }

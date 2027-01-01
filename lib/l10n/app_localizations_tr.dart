@@ -337,4 +337,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String downloadNoSpace(String model) {
     return '$model için yeterli depolama alanı yok.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Sesli klavye';
+
+  @override
+  String get voiceKeyboardOn => 'Açık. Klavyenizden ona geçin.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Kapalı. Sistem ayarlarından açmak için dokunun.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Klavyenizden yazdırın';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Talkpuppy\'yi sesli klavye olarak açın; HeliBoard, FlorisBoard veya diğer uyumlu klavyelerdeki mikrofon tuşu onu açar. Android, her klavyenin yazdıklarınızı toplayabileceği konusunda uyarır. Talkpuppy boşlukları doğru koymak için yalnızca imlecin yanındaki karakterleri okur.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Aç';
 }

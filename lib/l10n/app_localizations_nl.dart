@@ -338,4 +338,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Niet genoeg opslagruimte voor $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Spraaktoetsenbord';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Aan. Schakel ernaar over vanaf je toetsenbord.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Uit. Tik om het aan te zetten in de systeeminstellingen.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dicteer vanaf je toetsenbord';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Schakel Talkpuppy in als spraaktoetsenbord, dan opent de microfoontoets in HeliBoard, FlorisBoard of andere compatibele toetsenborden het. Android waarschuwt dat elk toetsenbord kan verzamelen wat je typt. Talkpuppy leest alleen de tekens naast de cursor, om de spaties goed te zetten.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Inschakelen';
 }

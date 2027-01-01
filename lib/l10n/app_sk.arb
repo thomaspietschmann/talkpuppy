@@ -92,5 +92,11 @@
   "downloadNetworkError": "Sťahovanie zlyhalo. Skontroluj pripojenie k internetu a skús to znova.",
   "downloadNotModelFile": "Server nevrátil súbor modelu (možno prihlasovacia stránka Wi-Fi). Skontroluj sieť a skús to znova.",
   "downloadCorrupt": "Stiahnutý súbor {file} je poškodený. Skús to znova.",
-  "downloadNoSpace": "Nedostatok miesta pre {model}."
+  "downloadNoSpace": "Nedostatok miesta pre {model}.",
+  "voiceKeyboardTitle": "Hlasová klávesnica",
+  "voiceKeyboardOn": "Zapnutá. Prepnite na ňu zo svojej klávesnice.",
+  "voiceKeyboardOff": "Vypnutá. Ťuknutím ju zapnete v nastaveniach systému.",
+  "voiceKeyboardHintTitle": "Diktujte z klávesnice",
+  "voiceKeyboardHintBody": "Zapnite Talkpuppy ako hlasovú klávesnicu a kláves mikrofónu v HeliBoard, FlorisBoard alebo iných kompatibilných klávesniciach ju otvorí. Android upozorňuje, že každá klávesnica môže zbierať, čo píšete. Talkpuppy číta len znaky pri kurzore, aby správne vložil medzery.",
+  "voiceKeyboardTurnOn": "Zapnúť"
 }

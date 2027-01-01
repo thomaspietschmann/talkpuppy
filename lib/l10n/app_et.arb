@@ -92,5 +92,11 @@
   "downloadNetworkError": "Allalaadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.",
   "downloadNotModelFile": "Server ei tagastanud mudelifaili (võib-olla Wi-Fi sisselogimislehe). Kontrolli võrku ja proovi uuesti.",
   "downloadCorrupt": "Allalaaditud fail {file} on rikutud. Proovi uuesti.",
-  "downloadNoSpace": "Mudeli {model} jaoks pole piisavalt salvestusruumi."
+  "downloadNoSpace": "Mudeli {model} jaoks pole piisavalt salvestusruumi.",
+  "voiceKeyboardTitle": "Häälklaviatuur",
+  "voiceKeyboardOn": "Sees. Lülitu sellele oma klaviatuurilt.",
+  "voiceKeyboardOff": "Väljas. Puuduta, et see süsteemiseadetes sisse lülitada.",
+  "voiceKeyboardHintTitle": "Dikteeri klaviatuurilt",
+  "voiceKeyboardHintBody": "Lülita Talkpuppy häälklaviatuurina sisse ja selle avab HeliBoardi, FlorisBoardi või muu ühilduva klaviatuuri mikrofoniklahv. Android hoiatab, et iga klaviatuur võib koguda sinu trükitut. Talkpuppy loeb ainult kursori kõrval olevaid märke, et tühikud õigesse kohta panna.",
+  "voiceKeyboardTurnOn": "Lülita sisse"
 }

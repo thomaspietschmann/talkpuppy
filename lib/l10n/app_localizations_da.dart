@@ -339,4 +339,24 @@ class AppLocalizationsDa extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Ikke nok lagerplads til $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Taletastatur';
+
+  @override
+  String get voiceKeyboardOn => 'Til. Skift til det fra dit tastatur.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Fra. Tryk for at slå det til i systemindstillingerne.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dikter fra dit tastatur';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Slå Talkpuppy til som taletastatur, så åbner mikrofontasten i HeliBoard, FlorisBoard eller andre kompatible tastaturer det. Android advarer om, at ethvert tastatur kan indsamle det, du skriver. Talkpuppy læser kun tegnene ved markøren for at få mellemrummene rigtige.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Slå til';
 }

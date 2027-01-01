@@ -92,5 +92,11 @@
   "downloadNetworkError": "Error en la descarga. Comprueba tu conexión a internet y vuelve a intentarlo.",
   "downloadNotModelFile": "El servidor no devolvió un archivo de modelo (quizá una página de inicio de sesión wifi). Comprueba tu red y vuelve a intentarlo.",
   "downloadCorrupt": "El archivo descargado {file} está dañado. Vuelve a intentarlo.",
-  "downloadNoSpace": "No hay suficiente espacio para {model}."
+  "downloadNoSpace": "No hay suficiente espacio para {model}.",
+  "voiceKeyboardTitle": "Teclado de voz",
+  "voiceKeyboardOn": "Activado. Cambia a él desde tu teclado.",
+  "voiceKeyboardOff": "Desactivado. Toca para activarlo en los ajustes del sistema.",
+  "voiceKeyboardHintTitle": "Dicta desde tu teclado",
+  "voiceKeyboardHintBody": "Activa Talkpuppy como teclado de voz y la tecla del micrófono de HeliBoard, FlorisBoard u otros teclados compatibles lo abrirá. Android advierte de que cualquier teclado puede recopilar lo que escribes. Talkpuppy solo lee los caracteres junto al cursor, para poner bien los espacios.",
+  "voiceKeyboardTurnOn": "Activar"
 }

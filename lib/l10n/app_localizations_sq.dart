@@ -340,4 +340,24 @@ class AppLocalizationsSq extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nuk ka hapësirë të mjaftueshme për $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Tastierë me zë';
+
+  @override
+  String get voiceKeyboardOn => 'Aktive. Kalo te ajo nga tastiera jote.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Joaktive. Prek për ta aktivizuar te cilësimet e sistemit.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dikto nga tastiera';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Aktivizo Talkpuppy si tastierë me zë dhe tasti i mikrofonit në HeliBoard, FlorisBoard ose tastiera të tjera të përputhshme do ta hapë. Android paralajmëron se çdo tastierë mund të mbledhë atë që shkruan. Talkpuppy lexon vetëm shkronjat pranë kursorit, për t\'i vendosur mirë hapësirat.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Aktivizo';
 }

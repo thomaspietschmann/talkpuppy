@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Runas modeli neizdevās ielādēt.</string>
     <string name="overlay_error_transcription">Transkripcija neizdevās.</string>
     <string name="overlay_error_startup">Talkpuppy nevarēja sākt ierakstu. Mēģini vēlreiz.</string>
+    <string name="overlay_error_busy">Talkpuppy ir aizņemts ar citu ierakstu.</string>
+    <string name="panel_tap_to_speak">Pieskarieties, lai runātu</string>
+    <string name="panel_listening">Klausos… pieskarieties, lai apturētu</string>
+    <string name="panel_transcribing">Transkribē…</string>
+    <string name="panel_back_to_keyboard">Atpakaļ uz tastatūru</string>
+    <string name="panel_open_app">Atvērt Talkpuppy</string>
+    <string name="voice_input_label">Balss ievade</string>
 </resources>

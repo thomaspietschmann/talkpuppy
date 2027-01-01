@@ -54,6 +54,45 @@
             android:name=".overlay.DictationForegroundService"
             android:exported="false"
             android:foregroundServiceType="microphone"/>
+        <!-- Voice keyboard (off until enabled in the system settings). -->
+        <service
+            android:name=".ime.VoiceInputMethodService"
+            android:exported="true"
+            android:label="Talkpuppy"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method"/>
+        </service>
+        <!-- The "recognize speech" popup and the SpeechRecognizer API. -->
+        <activity
+            android:name=".recognition.RecognizeSpeechActivity"
+            android:exported="true"
+            android:label="Talkpuppy"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|density|uiMode">
+            <intent-filter>
+                <action android:name="android.speech.action.RECOGNIZE_SPEECH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".recognition.TalkpuppyRecognitionService"
+            android:exported="true"
+            android:label="Talkpuppy">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/recognition_service"/>
+        </service>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'overlay_controller.dart';
 
 /// The app's side of the `talkpuppy/overlay` channel. The
-/// Kotlin accessibility service sends commands; this reports session
+/// Kotlin front ends (DictationSessions) send commands; this reports session
 /// progress back. Every message carries the session id, so results of a
 /// session the native side already gave up on are ignored there.
 class OverlayBridge implements OverlayHost {
@@ -38,7 +38,7 @@ class OverlayBridge implements OverlayHost {
       case 'startSession':
         // Not awaited: progress arrives through sessionState/result, and
         // the native side must be able to send stop meanwhile.
-        controller.startSession(sessionId);
+        controller.startSession(sessionId, autoStop: args['autoStop'] == true);
       case 'stopSession':
         controller.stopSession(sessionId);
       case 'cancelSession':

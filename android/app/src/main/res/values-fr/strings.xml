@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Le modèle vocal n\'a pas pu être chargé.</string>
     <string name="overlay_error_transcription">La transcription a échoué.</string>
     <string name="overlay_error_startup">Talkpuppy n\'a pas pu démarrer l\'enregistrement. Réessaie.</string>
+    <string name="overlay_error_busy">Talkpuppy est occupé par un autre enregistrement.</string>
+    <string name="panel_tap_to_speak">Touche pour parler</string>
+    <string name="panel_listening">J\'écoute… touche pour arrêter</string>
+    <string name="panel_transcribing">Transcription…</string>
+    <string name="panel_back_to_keyboard">Revenir au clavier</string>
+    <string name="panel_open_app">Ouvrir Talkpuppy</string>
+    <string name="voice_input_label">Saisie vocale</string>
 </resources>

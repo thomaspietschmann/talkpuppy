@@ -10,7 +10,9 @@ import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 import de.pietschie.talkpuppy.MainActivity
 import de.pietschie.talkpuppy.R
-import java.util.UUID
+import de.pietschie.talkpuppy.dictation.DictationClient
+import de.pietschie.talkpuppy.dictation.DictationError
+import de.pietschie.talkpuppy.dictation.DictationSessions
 
 /**
  * The floating record button. Runs as an accessibility service because
@@ -19,16 +21,18 @@ import java.util.UUID
  * window changes, to grey the button out over Talkpuppy itself.
  *
  * One dictation at a time: tap → foreground service (microphone) → the
- * app's Dart side records and transcribes with its loaded model (the
- * engine is shared, [TalkpuppyEngine]) → the text is inserted into the
- * focused field (clipboard as the last resort). All callbacks run on the
- * main thread.
+ * app's Dart side records and transcribes with its loaded model
+ * ([DictationSessions]) → the text is inserted into the focused field
+ * (clipboard as the last resort). All callbacks run on the main thread.
  */
-class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Listener {
+class OverlayAccessibilityService :
+    AccessibilityService(),
+    OverlayButtonView.Listener,
+    DictationClient {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var button: OverlayButtonView
     private lateinit var window: OverlayWindowController
-    private lateinit var engine: OverlayEngineHost
+    private lateinit var sessions: DictationSessions
     private lateinit var inserter: TextInserter
     private lateinit var dismissTarget: DismissTarget
     private lateinit var flutterPrefs: SharedPreferences
@@ -43,23 +47,12 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
         if (key == KEY_OVERLAY_ENABLED) updateVisibility()
     }
     private val backToIdle = Runnable { setState(OverlayState.IDLE) }
-    /** The microphone service or the engine never got going. */
-    private val startTimeout = Runnable {
-        if (sessionId != null && state == OverlayState.PREPARING) failStartup()
-    }
-    private val transcriptionTimeout = Runnable {
-        if (sessionId != null && state == OverlayState.TRANSCRIBING) {
-            endSession(cancel = true)
-            showResult(OverlayState.ERROR, R.string.overlay_error_transcription)
-        }
-    }
-
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
         button = OverlayButtonView(this, this)
         window = OverlayWindowController(this, button)
-        engine = OverlayEngineHost(this, ::onEngineMessage)
+        sessions = DictationSessions.get(this)
         inserter = AndroidTextInserter.create(this)
         dismissTarget = DismissTarget(this)
         // Written by the app's shared_preferences plugin in this process, so
@@ -93,11 +86,10 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
         // The system may destroy the service before onServiceConnected ran
         // (e.g. toggled off and on quickly); then nothing was set up.
         if (::flutterPrefs.isInitialized) {
-            endSession(cancel = true)
+            endSession()
             flutterPrefs.unregisterOnSharedPreferenceChangeListener(prefsListener)
             dismissTarget.hide()
             window.remove()
-            engine.close()
         }
         handler.removeCallbacksAndMessages(null)
         if (instance === this) instance = null
@@ -130,7 +122,7 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
 
     override fun onLongPress() {
         if (state == OverlayState.PREPARING || state == OverlayState.RECORDING) {
-            endSession(cancel = true)
+            endSession()
             setState(OverlayState.IDLE)
         }
     }
@@ -152,7 +144,7 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
 
     /** Dropped on the ✕: drop any dictation and hide until the app shows it again. */
     private fun closeOverlay() {
-        endSession(cancel = true)
+        endSession()
         handler.removeCallbacks(backToIdle)
         setState(OverlayState.IDLE)
         flutterPrefs.edit().putBoolean(KEY_OVERLAY_ENABLED, false).apply()
@@ -168,9 +160,13 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
             showResult(OverlayState.ERROR, R.string.overlay_error_microphone)
             return
         }
-        sessionId = UUID.randomUUID().toString()
+        val id = sessions.claim(this)
+        if (id == null) {
+            showResult(OverlayState.ERROR, R.string.overlay_error_busy)
+            return
+        }
+        sessionId = id
         setState(OverlayState.PREPARING)
-        handler.postDelayed(startTimeout, START_TIMEOUT_MS)
         try {
             // Recording only starts once the service is in the foreground
             // (onForegroundStarted); before that Android hands out silence.
@@ -183,70 +179,45 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
     /** Called by [DictationForegroundService] once it runs in the foreground. */
     fun onForegroundStarted() {
         val id = sessionId ?: return
-        engine.send("startSession", mapOf("sessionId" to id))
+        sessions.begin(id, autoStop = false)
     }
 
     fun onForegroundRefused(@Suppress("UNUSED_PARAMETER") error: Exception) {
         if (sessionId == null) return
-        endSession(cancel = true)
+        endSession()
         showResult(OverlayState.ERROR, R.string.overlay_error_background)
     }
 
     fun stopFromNotification() = stopSession()
 
     private fun stopSession() {
-        val id = sessionId ?: return
-        when (state) {
-            // Still starting (the first time it can take a few seconds): a
-            // second tap must not cancel it; a long press does.
-            OverlayState.PREPARING -> Unit
-            OverlayState.RECORDING -> {
-                setState(OverlayState.TRANSCRIBING)
-                engine.send("stopSession", mapOf("sessionId" to id))
-                // If the engine died, don't leave the button spinning.
-                handler.postDelayed(transcriptionTimeout, TRANSCRIPTION_TIMEOUT_MS)
-            }
-            else -> Unit
+        // Ignored while still starting (the first time it can take a few
+        // seconds): a second tap must not cancel it; a long press does.
+        sessionId?.let(sessions::stop)
+    }
+
+    // ── Session events ──────────────────────────────────────────────────
+
+    override fun onRecording() = setState(OverlayState.RECORDING)
+
+    override fun onTranscribing() = setState(OverlayState.TRANSCRIBING)
+
+    override fun onLevel(level: Float) {
+        button.level = level
+    }
+
+    override fun onResult(text: String) {
+        releaseSession()
+        if (text.isEmpty()) {
+            showResult(OverlayState.NO_SPEECH, R.string.overlay_no_speech)
+        } else {
+            deliver(text)
         }
     }
 
-    private fun onEngineMessage(method: String, args: Map<String, Any?>) {
-        if (method == "startupFailed") {
-            // The app's Dart side couldn't set itself up.
-            if (sessionId != null) failStartup()
-            return
-        }
-        if (args["sessionId"] != sessionId) return // late message of an old session
-        when (method) {
-            "sessionState" -> when (args["state"]) {
-                "recording" -> if (state == OverlayState.PREPARING) {
-                    handler.removeCallbacks(startTimeout)
-                    setState(OverlayState.RECORDING)
-                }
-                "transcribing" -> setState(OverlayState.TRANSCRIBING)
-            }
-            "amplitude" -> button.level = (args["level"] as? Double)?.toFloat() ?: 0f
-            "result" -> {
-                val text = (args["text"] as? String).orEmpty().trim()
-                endSession(cancel = false)
-                if (text.isEmpty()) {
-                    showResult(OverlayState.NO_SPEECH, R.string.overlay_no_speech)
-                } else {
-                    deliver(text)
-                }
-            }
-            "error" -> {
-                android.util.Log.i(LOG_TAG, "error kind=${args["kind"]} detail=${(args["detail"] as? String)?.take(200)}")
-                endSession(cancel = false)
-                val message = when (args["kind"]) {
-                    "noModel" -> R.string.overlay_error_no_model
-                    "modelLoad" -> R.string.overlay_error_model_load
-                    "recorderStart", "recorderStop" -> R.string.overlay_error_microphone
-                    else -> R.string.overlay_error_transcription
-                }
-                showResult(OverlayState.ERROR, message)
-            }
-        }
+    override fun onError(error: DictationError) {
+        releaseSession()
+        showResult(OverlayState.ERROR, error.message)
     }
 
     private fun deliver(
@@ -279,17 +250,15 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
         onOutcome,
     )
 
-    private fun failStartup() {
-        endSession(cancel = true)
-        showResult(OverlayState.ERROR, R.string.overlay_error_startup)
+    /** Ends the session on the native side and drops it on the Dart side. */
+    private fun endSession() {
+        val id = sessionId ?: return
+        sessions.cancel(id)
+        releaseSession()
     }
 
-    /** Ends the session on the native side; [cancel] also tells Dart to drop it. */
-    private fun endSession(cancel: Boolean) {
-        val id = sessionId ?: return
-        if (cancel) engine.send("cancelSession", mapOf("sessionId" to id))
-        handler.removeCallbacks(transcriptionTimeout)
-        handler.removeCallbacks(startTimeout)
+    /** Frees the microphone service once the session is over. */
+    private fun releaseSession() {
         sessionId = null
         DictationForegroundService.stop(this)
         updateVisibility()
@@ -320,7 +289,5 @@ class OverlayAccessibilityService : AccessibilityService(), OverlayButtonView.Li
         private const val FLUTTER_PREFS = "FlutterSharedPreferences"
         private const val KEY_OVERLAY_ENABLED = "flutter.overlayEnabled"
         private const val RESULT_SHOWN_MS = 1800L
-        private const val TRANSCRIPTION_TIMEOUT_MS = 10 * 60 * 1000L
-        private const val START_TIMEOUT_MS = 20_000L
     }
 }

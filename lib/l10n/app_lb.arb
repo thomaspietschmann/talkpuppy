@@ -92,5 +92,11 @@
   "downloadNetworkError": "Eroflueden ass feelgeschloen. Kontrolléier deng Internetverbindung a prouf nach eng Kéier.",
   "downloadNotModelFile": "De Server huet keng Modelldatei geschéckt (vläicht eng WLAN-Umeldungssäit). Kontrolléier däin Netzwierk a prouf nach eng Kéier.",
   "downloadCorrupt": "Déi erofgeluede Datei {file} ass beschiedegt. Prouf nach eng Kéier.",
-  "downloadNoSpace": "Net genuch Späicher fir {model}."
+  "downloadNoSpace": "Net genuch Späicher fir {model}.",
+  "voiceKeyboardTitle": "Sproochtastatur",
+  "voiceKeyboardOn": "Un. Wiesselt vun Ärer Tastatur dohin.",
+  "voiceKeyboardOff": "Aus. Tippt, fir se an de Systemastellungen unzeschalten.",
+  "voiceKeyboardHintTitle": "Iwwer d'Tastatur diktéieren",
+  "voiceKeyboardHintBody": "Schalt Talkpuppy als Sproochtastatur an, da mécht d'Mikrofontast an HeliBoard, FlorisBoard oder anere kompatibelen Tastaturen se op. Android warnt, datt all Tastatur matliese kann, wat Dir tippt. Talkpuppy liest nëmmen d'Zeechen niewent dem Cursor, fir d'Espacen richteg ze setzen.",
+  "voiceKeyboardTurnOn": "Uschalten"
 }

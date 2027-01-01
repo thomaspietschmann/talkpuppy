@@ -19,6 +19,9 @@ class FakeTranscriber implements Transcriber {
   /// test hold a transcription "in flight".
   Completer<void>? transcribeGate;
 
+  /// When set, [ensureModel] waits for this: a large model still loading.
+  Completer<void>? loadGate;
+
   int ensureModelCalls = 0;
   int transcribeCalls = 0;
   List<String> transcribedPaths = [];
@@ -41,6 +44,7 @@ class FakeTranscriber implements Transcriber {
   }) async {
     ensureModelCalls++;
     log.add('load:${model.id}|$forcedLanguage');
+    await loadGate?.future;
     if (ensureModelFailures > 0) {
       ensureModelFailures--;
       currentKey = null;

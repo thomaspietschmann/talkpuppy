@@ -338,4 +338,25 @@ class AppLocalizationsIs extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Ekki nægt geymslupláss fyrir $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Raddlyklaborð';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Kveikt. Skiptu yfir í það úr lyklaborðinu þínu.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Slökkt. Ýttu til að kveikja á því í kerfisstillingum.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Lestu inn af lyklaborðinu';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Kveiktu á Talkpuppy sem raddlyklaborði, þá opnar hljóðnemalykillinn í HeliBoard, FlorisBoard eða öðrum samhæfum lyklaborðum það. Android varar við því að hvaða lyklaborð sem er geti safnað því sem þú skrifar. Talkpuppy les aðeins stafina við bendilinn til að bilin verði rétt.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Kveikja';
 }
