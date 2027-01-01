@@ -92,5 +92,11 @@
   "downloadNetworkError": "Atsisiųsti nepavyko. Patikrink interneto ryšį ir bandyk dar kartą.",
   "downloadNotModelFile": "Serveris negrąžino modelio failo (galbūt Wi-Fi prisijungimo puslapį). Patikrink tinklą ir bandyk dar kartą.",
   "downloadCorrupt": "Atsisiųstas failas {file} sugadintas. Bandyk dar kartą.",
-  "downloadNoSpace": "Nepakanka vietos modeliui {model}."
+  "downloadNoSpace": "Nepakanka vietos modeliui {model}.",
+  "voiceKeyboardTitle": "Balso klaviatūra",
+  "voiceKeyboardOn": "Įjungta. Perjunkite į ją iš savo klaviatūros.",
+  "voiceKeyboardOff": "Išjungta. Palieskite, kad įjungtumėte sistemos nustatymuose.",
+  "voiceKeyboardHintTitle": "Diktuokite iš klaviatūros",
+  "voiceKeyboardHintBody": "Įjunkite Talkpuppy kaip balso klaviatūrą, ir ją atvers mikrofono klavišas HeliBoard, FlorisBoard ar kitose suderinamose klaviatūrose. Android įspėja, kad bet kuri klaviatūra gali rinkti tai, ką rašote. Talkpuppy skaito tik ženklus šalia žymeklio, kad teisingai sudėtų tarpus.",
+  "voiceKeyboardTurnOn": "Įjungti"
 }

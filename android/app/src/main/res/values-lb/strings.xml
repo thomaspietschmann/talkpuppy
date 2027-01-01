@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">D\'Sproochmodell konnt net geluede ginn.</string>
     <string name="overlay_error_transcription">D\'Transkriptioun ass feelgeschloen.</string>
     <string name="overlay_error_startup">Talkpuppy konnt d\'Opnam net starten. Probéier nach eng Kéier.</string>
+    <string name="overlay_error_busy">Talkpuppy ass mat enger anerer Opnam beschäftegt.</string>
+    <string name="panel_tap_to_speak">Tippt fir ze schwätzen</string>
+    <string name="panel_listening">Ech lauschteren… tippt fir ze stoppen</string>
+    <string name="panel_transcribing">Transkriptioun…</string>
+    <string name="panel_back_to_keyboard">Zréck op d\'Tastatur</string>
+    <string name="panel_open_app">Talkpuppy opmaachen</string>
+    <string name="voice_input_label">Sproocheingab</string>
 </resources>

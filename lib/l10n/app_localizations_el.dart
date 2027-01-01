@@ -338,4 +338,25 @@ class AppLocalizationsEl extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Δεν υπάρχει αρκετός χώρος για το $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Φωνητικό πληκτρολόγιο';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Ενεργό. Αλλάξτε σε αυτό από το πληκτρολόγιό σας.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Ανενεργό. Πατήστε για ενεργοποίηση στις ρυθμίσεις συστήματος.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Υπαγόρευση από το πληκτρολόγιο';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Ενεργοποιήστε το Talkpuppy ως φωνητικό πληκτρολόγιο και το πλήκτρο μικροφώνου στο HeliBoard, στο FlorisBoard ή σε άλλα συμβατά πληκτρολόγια θα το ανοίγει. Το Android προειδοποιεί ότι κάθε πληκτρολόγιο μπορεί να συλλέγει όσα πληκτρολογείτε. Το Talkpuppy διαβάζει μόνο τους χαρακτήρες δίπλα στον δρομέα, για σωστά κενά.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Ενεργοποίηση';
 }

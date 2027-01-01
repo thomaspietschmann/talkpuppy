@@ -338,4 +338,24 @@ class AppLocalizationsCy extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Dim digon o le storio ar gyfer $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Bysellfwrdd llais';
+
+  @override
+  String get voiceKeyboardOn => 'Ymlaen. Newidiwch iddo o\'ch bysellfwrdd.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'I ffwrdd. Tapiwch i\'w droi ymlaen yng ngosodiadau\'r system.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Arddweud o\'ch bysellfwrdd';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Trowch Talkpuppy ymlaen fel bysellfwrdd llais, a bydd y fysell meic yn HeliBoard, FlorisBoard neu fysellfyrddau cydnaws eraill yn ei agor. Mae Android yn rhybuddio y gall unrhyw fysellfwrdd gasglu\'r hyn rydych yn ei deipio. Dim ond y nodau wrth ymyl y cyrchwr y mae Talkpuppy yn eu darllen, i gael y bylchau\'n iawn.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Troi ymlaen';
 }

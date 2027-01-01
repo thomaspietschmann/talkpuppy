@@ -7,14 +7,15 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
 import de.pietschie.talkpuppy.overlay.OverlayAccessibilityService
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 /**
  * The app's `talkpuppy/overlay_setup` channel: status of the floating
- * button's accessibility service, its system shortcut, system settings,
- * notification permission and minimizing.
+ * button's accessibility service, its system shortcut, the voice keyboard,
+ * system settings, notification permission and minimizing.
  */
 class OverlaySetupChannel(private val activity: Activity, messenger: BinaryMessenger) {
     init {
@@ -54,6 +55,14 @@ class OverlaySetupChannel(private val activity: Activity, messenger: BinaryMesse
                 // where the floating button takes over.
                 "minimizeApp" -> {
                     activity.moveTaskToBack(true)
+                    result.success(null)
+                }
+                "isImeEnabled" -> result.success(isImeEnabled())
+                "openImeSettings" -> {
+                    activity.startActivity(
+                        Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
                     result.success(null)
                 }
                 else -> result.notImplemented()
@@ -108,6 +117,12 @@ class OverlaySetupChannel(private val activity: Activity, messenger: BinaryMesse
             )
         }
     }
+
+    /** Whether the voice keyboard is turned on in the system settings. */
+    private fun isImeEnabled(): Boolean =
+        activity.getSystemService(InputMethodManager::class.java)
+            .enabledInputMethodList
+            .any { it.packageName == activity.packageName }
 
     private fun isServiceEnabled(): Boolean {
         val enabled = Settings.Secure.getString(

@@ -19,6 +19,7 @@ import 'widgets/model_upgrade_card.dart';
 import 'widgets/brand_mark.dart';
 import 'widgets/record_button.dart';
 import 'widgets/transcript_card.dart';
+import 'widgets/voice_keyboard_card.dart';
 
 /// Shows onboarding on first launch, then the home screen from then on —
 /// reactive on [SettingsService.onboardingComplete] so finishing onboarding
@@ -148,6 +149,7 @@ class _HomeContentState extends State<_HomeContent> {
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                     children: [
                       const ModelUpgradeCard(),
+                      VoiceKeyboardCard(settings: scope.settings),
                       if (_shortcutOn) const _ShortcutHint(),
                       if (controller.error != null)
                         _ErrorBanner(

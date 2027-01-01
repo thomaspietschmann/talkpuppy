@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">A beszédmodellt nem sikerült betölteni.</string>
     <string name="overlay_error_transcription">Az átírás nem sikerült.</string>
     <string name="overlay_error_startup">A Talkpuppy nem tudta elindítani a felvételt. Próbáld újra.</string>
+    <string name="overlay_error_busy">A Talkpuppy egy másik felvétellel van elfoglalva.</string>
+    <string name="panel_tap_to_speak">Koppintson a beszédhez</string>
+    <string name="panel_listening">Hallgatom… koppintson a leállításhoz</string>
+    <string name="panel_transcribing">Átírás…</string>
+    <string name="panel_back_to_keyboard">Vissza a billentyűzethez</string>
+    <string name="panel_open_app">Talkpuppy megnyitása</string>
+    <string name="voice_input_label">Hangbevitel</string>
 </resources>

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -11,6 +12,7 @@ import 'licenses.dart';
 import 'overlay/overlay_bridge.dart';
 import 'overlay/overlay_controller.dart';
 import 'services/backup_exclusion.dart';
+import 'services/endpoint_detector.dart';
 import 'services/history_store.dart';
 import 'services/model_manager.dart';
 import 'services/recorder_service.dart';
@@ -29,7 +31,6 @@ void main() {
   registerModelLicenses();
   runApp(const _BootstrapApp());
 }
-
 
 /// Shows a minimal splash while the app's services (settings, history,
 /// model manager, the transcriber isolate) are set up, then hands off to
@@ -84,15 +85,10 @@ class _BootstrapAppState extends State<_BootstrapApp> {
         modelManager: modelManager,
         vadModelPath: vadModelPath,
       );
-      await controller.init();
-      final modelUpgrades = ModelUpgradeController(
-        controller: controller,
-        settings: settings,
-        modelManager: modelManager,
-      );
-      await modelUpgrades.reconcile();
+      // Before the model load: the native side only waits so long for the
+      // microphone, and recording can run while the model loads.
       if (Platform.isAndroid) {
-        await _attachFloatingButton(
+        await _attachDictation(
           controller: controller,
           transcriber: transcriber,
           settings: settings,
@@ -100,6 +96,13 @@ class _BootstrapAppState extends State<_BootstrapApp> {
           vadModelPath: vadModelPath,
         );
       }
+      await controller.init();
+      final modelUpgrades = ModelUpgradeController(
+        controller: controller,
+        settings: settings,
+        modelManager: modelManager,
+      );
+      await modelUpgrades.reconcile();
       _lifecycleListener = AppLifecycleListener(
         onHide: controller.handleAppBackgrounded,
         onShow: () async {
@@ -161,11 +164,11 @@ class _BootstrapAppState extends State<_BootstrapApp> {
   }
 }
 
-/// Android: the floating button's recordings run here, in the app's engine,
-/// with the app's transcriber and loaded model (the native side shares
-/// this engine, see TalkpuppyEngine.kt). Recordings go to the cache
+/// Android: recordings of the floating button, voice keyboard and speech
+/// recognizer run here, in the app's engine, with the app's transcriber and
+/// loaded model (the native side shares this engine, see TalkpuppyEngine.kt). Recordings go to the cache
 /// directory, which Android never backs up, and are deleted right after.
-Future<void> _attachFloatingButton({
+Future<void> _attachDictation({
   required AppController controller,
   required TranscriberService transcriber,
   required SettingsService settings,
@@ -184,6 +187,9 @@ Future<void> _attachFloatingButton({
     host: bridge,
     serialize: controller.serialized,
     onBusyChanged: (busy) => controller.overlayBusy = busy,
+    // Asked before this side marks itself busy, so this is the app's own.
+    isAppBusy: () => controller.isBusy && !controller.overlayBusy,
+    createSpeechDetector: () => SileroSpeechDetector(vadModelPath),
   );
   await bridge.attach(overlay);
 }

@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">No s\'ha pogut carregar el model de veu.</string>
     <string name="overlay_error_transcription">La transcripció ha fallat.</string>
     <string name="overlay_error_startup">Talkpuppy no ha pogut començar l\'enregistrament. Torna-ho a provar.</string>
+    <string name="overlay_error_busy">Talkpuppy està ocupat amb una altra gravació.</string>
+    <string name="panel_tap_to_speak">Toca per parlar</string>
+    <string name="panel_listening">Escoltant… toca per aturar</string>
+    <string name="panel_transcribing">Transcrivint…</string>
+    <string name="panel_back_to_keyboard">Torna al teclat</string>
+    <string name="panel_open_app">Obre Talkpuppy</string>
+    <string name="voice_input_label">Entrada de veu</string>
 </resources>

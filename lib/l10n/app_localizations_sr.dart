@@ -337,4 +337,25 @@ class AppLocalizationsSr extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Нема довољно простора за $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Гласовна тастатура';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Укључена. Пребаци се на њу са своје тастатуре.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Искључена. Додирни да је укључиш у системским подешавањима.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Диктирај са тастатуре';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Укључи Talkpuppy као гласовну тастатуру и отвараће је тастер микрофона у HeliBoard-у, FlorisBoard-у или другим компатибилним тастатурама. Android упозорава да свака тастатура може да прикупља оно што куцаш. Talkpuppy чита само знакове поред курсора, ради исправних размака.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Укључи';
 }

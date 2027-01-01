@@ -92,5 +92,11 @@
   "downloadNetworkError": "Nedlastingen mislyktes. Sjekk internettilkoblingen og prøv igjen.",
   "downloadNotModelFile": "Serveren sendte ikke en modellfil (kanskje en innloggingsside for wifi). Sjekk nettverket og prøv igjen.",
   "downloadCorrupt": "Den nedlastede filen {file} er skadet. Prøv igjen.",
-  "downloadNoSpace": "Ikke nok lagringsplass for {model}."
+  "downloadNoSpace": "Ikke nok lagringsplass for {model}.",
+  "voiceKeyboardTitle": "Taletastatur",
+  "voiceKeyboardOn": "På. Bytt til det fra tastaturet ditt.",
+  "voiceKeyboardOff": "Av. Trykk for å slå det på i systeminnstillingene.",
+  "voiceKeyboardHintTitle": "Dikter fra tastaturet",
+  "voiceKeyboardHintBody": "Slå på Talkpuppy som taletastatur, så åpner mikrofontasten i HeliBoard, FlorisBoard eller andre kompatible tastaturer det. Android advarer om at ethvert tastatur kan samle inn det du skriver. Talkpuppy leser bare tegnene ved markøren for å få mellomrommene riktige.",
+  "voiceKeyboardTurnOn": "Slå på"
 }

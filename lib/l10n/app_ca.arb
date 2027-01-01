@@ -92,5 +92,11 @@
   "downloadNetworkError": "Ha fallat la baixada. Comprova la connexió a internet i torna-ho a provar.",
   "downloadNotModelFile": "El servidor no ha retornat cap fitxer de model (potser una pàgina d'inici de sessió de la wifi). Comprova la xarxa i torna-ho a provar.",
   "downloadCorrupt": "El fitxer baixat {file} està malmès. Torna-ho a provar.",
-  "downloadNoSpace": "No hi ha prou espai d'emmagatzematge per a {model}."
+  "downloadNoSpace": "No hi ha prou espai d'emmagatzematge per a {model}.",
+  "voiceKeyboardTitle": "Teclat de veu",
+  "voiceKeyboardOn": "Activat. Canvia-hi des del teu teclat.",
+  "voiceKeyboardOff": "Desactivat. Toca per activar-lo a la configuració del sistema.",
+  "voiceKeyboardHintTitle": "Dicta des del teclat",
+  "voiceKeyboardHintBody": "Activa Talkpuppy com a teclat de veu i la tecla del micròfon de HeliBoard, FlorisBoard o altres teclats compatibles l'obrirà. Android avisa que qualsevol teclat pot recollir el que escrius. Talkpuppy només llegeix els caràcters del costat del cursor, per posar bé els espais.",
+  "voiceKeyboardTurnOn": "Activa"
 }

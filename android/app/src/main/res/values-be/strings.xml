@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Не атрымалася загрузіць маўленчую мадэль.</string>
     <string name="overlay_error_transcription">Не атрымалася расшыфраваць.</string>
     <string name="overlay_error_startup">Talkpuppy не ўдалося пачаць запіс. Паспрабуй яшчэ раз.</string>
+    <string name="overlay_error_busy">Talkpuppy заняты іншым запісам.</string>
+    <string name="panel_tap_to_speak">Націсніце, каб гаварыць</string>
+    <string name="panel_listening">Слухаю… націсніце, каб спыніць</string>
+    <string name="panel_transcribing">Распазнаванне…</string>
+    <string name="panel_back_to_keyboard">Вярнуцца да клавіятуры</string>
+    <string name="panel_open_app">Адкрыць Talkpuppy</string>
+    <string name="voice_input_label">Галасавы ўвод</string>
 </resources>

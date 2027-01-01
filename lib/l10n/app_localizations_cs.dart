@@ -337,4 +337,24 @@ class AppLocalizationsCs extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nedostatek místa pro $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Hlasová klávesnice';
+
+  @override
+  String get voiceKeyboardOn => 'Zapnuto. Přepněte na ni ze své klávesnice.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Vypnuto. Klepnutím ji zapnete v nastavení systému.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktujte z klávesnice';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Zapněte Talkpuppy jako hlasovou klávesnici a klávesa mikrofonu v HeliBoardu, FlorisBoardu nebo jiných kompatibilních klávesnicích ji otevře. Android upozorňuje, že každá klávesnice může shromažďovat, co píšete. Talkpuppy čte jen znaky u kurzoru, aby správně vložil mezery.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Zapnout';
 }

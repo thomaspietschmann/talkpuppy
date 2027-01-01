@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Kõnemudelit ei õnnestunud laadida.</string>
     <string name="overlay_error_transcription">Transkribeerimine ebaõnnestus.</string>
     <string name="overlay_error_startup">Talkpuppy ei saanud salvestamist alustada. Proovi uuesti.</string>
+    <string name="overlay_error_busy">Talkpuppy on hõivatud teise salvestusega.</string>
+    <string name="panel_tap_to_speak">Puuduta, et rääkida</string>
+    <string name="panel_listening">Kuulan… puuduta peatamiseks</string>
+    <string name="panel_transcribing">Transkribeerin…</string>
+    <string name="panel_back_to_keyboard">Tagasi klaviatuurile</string>
+    <string name="panel_open_app">Ava Talkpuppy</string>
+    <string name="voice_input_label">Häälsisestus</string>
 </resources>

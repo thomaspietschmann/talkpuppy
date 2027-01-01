@@ -92,5 +92,11 @@
   "downloadNetworkError": "Ezin izan da deskargatu. Egiaztatu Interneteko konexioa eta saiatu berriro.",
   "downloadNotModelFile": "Zerbitzariak ez du eredu-fitxategirik itzuli (agian wifi-saioa hasteko orri bat). Egiaztatu sarea eta saiatu berriro.",
   "downloadCorrupt": "Deskargatutako {file} fitxategia hondatuta dago. Saiatu berriro.",
-  "downloadNoSpace": "Ez dago leku nahikorik {model} gordetzeko."
+  "downloadNoSpace": "Ez dago leku nahikorik {model} gordetzeko.",
+  "voiceKeyboardTitle": "Ahots-teklatua",
+  "voiceKeyboardOn": "Aktibatuta. Aldatu hartara zure teklatutik.",
+  "voiceKeyboardOff": "Desaktibatuta. Sakatu sistemaren ezarpenetan aktibatzeko.",
+  "voiceKeyboardHintTitle": "Diktatu teklatutik",
+  "voiceKeyboardHintBody": "Aktibatu Talkpuppy ahots-teklatu gisa, eta HeliBoard, FlorisBoard edo beste teklatu bateragarrietako mikrofono-teklak irekiko du. Android-ek ohartarazten du edozein teklatuk idazten duzuna bil dezakeela. Talkpuppy-k kurtsorearen ondoko karaktereak soilik irakurtzen ditu, tarteak ondo jartzeko.",
+  "voiceKeyboardTurnOn": "Aktibatu"
 }

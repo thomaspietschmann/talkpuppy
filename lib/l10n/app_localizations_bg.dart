@@ -337,4 +337,25 @@ class AppLocalizationsBg extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Няма достатъчно място за $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Гласова клавиатура';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Включена. Превключете към нея от клавиатурата си.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Изключена. Докоснете, за да я включите в системните настройки.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Диктувайте от клавиатурата';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Включете Talkpuppy като гласова клавиатура и клавишът за микрофон в HeliBoard, FlorisBoard или други съвместими клавиатури ще я отваря. Android предупреждава, че всяка клавиатура може да събира въвежданото. Talkpuppy чете само знаците до курсора, за да постави правилно интервалите.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Включване';
 }

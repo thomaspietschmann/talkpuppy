@@ -338,4 +338,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nicht genug Speicherplatz für $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Sprachtastatur';
+
+  @override
+  String get voiceKeyboardOn => 'Ein. Wechsle von deiner Tastatur aus dorthin.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Aus. Tippe, um sie in den Systemeinstellungen einzuschalten.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Über die Tastatur diktieren';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Schalte Talkpuppy als Sprachtastatur ein, dann öffnet die Mikrofontaste in HeliBoard, FlorisBoard oder anderen kompatiblen Tastaturen Talkpuppy. Android warnt, dass jede Tastatur mitlesen kann, was du tippst. Talkpuppy liest nur die Zeichen direkt am Cursor, um die Leerzeichen richtig zu setzen.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Einschalten';
 }

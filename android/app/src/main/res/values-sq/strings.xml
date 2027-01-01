@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Modeli i të folurit nuk mund të ngarkohej.</string>
     <string name="overlay_error_transcription">Transkriptimi dështoi.</string>
     <string name="overlay_error_startup">Talkpuppy nuk mundi ta nisë regjistrimin. Provo përsëri.</string>
+    <string name="overlay_error_busy">Talkpuppy është i zënë me një regjistrim tjetër.</string>
+    <string name="panel_tap_to_speak">Prek për të folur</string>
+    <string name="panel_listening">Po dëgjoj… prek për të ndaluar</string>
+    <string name="panel_transcribing">Po transkriptohet…</string>
+    <string name="panel_back_to_keyboard">Kthehu te tastiera</string>
+    <string name="panel_open_app">Hap Talkpuppy</string>
+    <string name="voice_input_label">Hyrje me zë</string>
 </resources>

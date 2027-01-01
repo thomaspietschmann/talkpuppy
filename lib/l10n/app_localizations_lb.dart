@@ -338,4 +338,24 @@ class AppLocalizationsLb extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Net genuch Späicher fir $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Sproochtastatur';
+
+  @override
+  String get voiceKeyboardOn => 'Un. Wiesselt vun Ärer Tastatur dohin.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Aus. Tippt, fir se an de Systemastellungen unzeschalten.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Iwwer d\'Tastatur diktéieren';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Schalt Talkpuppy als Sproochtastatur an, da mécht d\'Mikrofontast an HeliBoard, FlorisBoard oder anere kompatibelen Tastaturen se op. Android warnt, datt all Tastatur matliese kann, wat Dir tippt. Talkpuppy liest nëmmen d\'Zeechen niewent dem Cursor, fir d\'Espacen richteg ze setzen.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Uschalten';
 }

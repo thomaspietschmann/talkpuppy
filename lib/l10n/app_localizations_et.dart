@@ -338,4 +338,24 @@ class AppLocalizationsEt extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Mudeli $model jaoks pole piisavalt salvestusruumi.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Häälklaviatuur';
+
+  @override
+  String get voiceKeyboardOn => 'Sees. Lülitu sellele oma klaviatuurilt.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Väljas. Puuduta, et see süsteemiseadetes sisse lülitada.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dikteeri klaviatuurilt';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Lülita Talkpuppy häälklaviatuurina sisse ja selle avab HeliBoardi, FlorisBoardi või muu ühilduva klaviatuuri mikrofoniklahv. Android hoiatab, et iga klaviatuur võib koguda sinu trükitut. Talkpuppy loeb ainult kursori kõrval olevaid märke, et tühikud õigesse kohta panna.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Lülita sisse';
 }

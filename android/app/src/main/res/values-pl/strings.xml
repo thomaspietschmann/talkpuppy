@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Nie udało się wczytać modelu mowy.</string>
     <string name="overlay_error_transcription">Transkrypcja nie powiodła się.</string>
     <string name="overlay_error_startup">Talkpuppy nie mógł rozpocząć nagrywania. Spróbuj ponownie.</string>
+    <string name="overlay_error_busy">Talkpuppy jest zajęty innym nagraniem.</string>
+    <string name="panel_tap_to_speak">Dotknij, aby mówić</string>
+    <string name="panel_listening">Słucham… dotknij, aby zatrzymać</string>
+    <string name="panel_transcribing">Transkrypcja…</string>
+    <string name="panel_back_to_keyboard">Wróć do klawiatury</string>
+    <string name="panel_open_app">Otwórz Talkpuppy</string>
+    <string name="voice_input_label">Pisanie głosowe</string>
 </resources>

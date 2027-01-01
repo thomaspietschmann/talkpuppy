@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Níorbh fhéidir an tsamhail cainte a lódáil.</string>
     <string name="overlay_error_transcription">Theip ar an tras-scríobh.</string>
     <string name="overlay_error_startup">Níorbh fhéidir le Talkpuppy an taifeadadh a thosú. Bain triail eile as.</string>
+    <string name="overlay_error_busy">Tá Talkpuppy gnóthach le taifeadadh eile.</string>
+    <string name="panel_tap_to_speak">Tapáil chun labhairt</string>
+    <string name="panel_listening">Ag éisteacht… tapáil chun stopadh</string>
+    <string name="panel_transcribing">Á thras-scríobh…</string>
+    <string name="panel_back_to_keyboard">Ar ais go dtí an méarchlár</string>
+    <string name="panel_open_app">Oscail Talkpuppy</string>
+    <string name="voice_input_label">Ionchur gutha</string>
 </resources>

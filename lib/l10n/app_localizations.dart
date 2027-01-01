@@ -729,6 +729,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not enough storage for {model}.'**
   String downloadNoSpace(String model);
+
+  /// No description provided for @voiceKeyboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice keyboard'**
+  String get voiceKeyboardTitle;
+
+  /// No description provided for @voiceKeyboardOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On. Switch to it from your keyboard.'**
+  String get voiceKeyboardOn;
+
+  /// No description provided for @voiceKeyboardOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Tap to turn it on in the system settings.'**
+  String get voiceKeyboardOff;
+
+  /// No description provided for @voiceKeyboardHintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate from your keyboard'**
+  String get voiceKeyboardHintTitle;
+
+  /// No description provided for @voiceKeyboardHintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Talkpuppy on as a voice keyboard, and the mic key in HeliBoard, FlorisBoard or other compatible keyboards will open it. Android warns that any keyboard can collect what you type. Talkpuppy only reads the characters next to the cursor, to get the spacing right.'**
+  String get voiceKeyboardHintBody;
+
+  /// No description provided for @voiceKeyboardTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get voiceKeyboardTurnOn;
 }
 
 class _AppLocalizationsDelegate

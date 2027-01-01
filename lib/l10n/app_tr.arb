@@ -92,5 +92,11 @@
   "downloadNetworkError": "İndirme başarısız. Lütfen internet bağlantını kontrol edip tekrar dene.",
   "downloadNotModelFile": "Sunucu bir model dosyası döndürmedi (belki bir Wi-Fi giriş sayfası). Lütfen ağını kontrol edip tekrar dene.",
   "downloadCorrupt": "İndirilen {file} dosyası bozuk. Lütfen tekrar dene.",
-  "downloadNoSpace": "{model} için yeterli depolama alanı yok."
+  "downloadNoSpace": "{model} için yeterli depolama alanı yok.",
+  "voiceKeyboardTitle": "Sesli klavye",
+  "voiceKeyboardOn": "Açık. Klavyenizden ona geçin.",
+  "voiceKeyboardOff": "Kapalı. Sistem ayarlarından açmak için dokunun.",
+  "voiceKeyboardHintTitle": "Klavyenizden yazdırın",
+  "voiceKeyboardHintBody": "Talkpuppy'yi sesli klavye olarak açın; HeliBoard, FlorisBoard veya diğer uyumlu klavyelerdeki mikrofon tuşu onu açar. Android, her klavyenin yazdıklarınızı toplayabileceği konusunda uyarır. Talkpuppy boşlukları doğru koymak için yalnızca imlecin yanındaki karakterleri okur.",
+  "voiceKeyboardTurnOn": "Aç"
 }

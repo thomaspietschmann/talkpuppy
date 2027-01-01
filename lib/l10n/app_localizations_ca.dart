@@ -340,4 +340,24 @@ class AppLocalizationsCa extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'No hi ha prou espai d\'emmagatzematge per a $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Teclat de veu';
+
+  @override
+  String get voiceKeyboardOn => 'Activat. Canvia-hi des del teu teclat.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Desactivat. Toca per activar-lo a la configuració del sistema.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dicta des del teclat';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Activa Talkpuppy com a teclat de veu i la tecla del micròfon de HeliBoard, FlorisBoard o altres teclats compatibles l\'obrirà. Android avisa que qualsevol teclat pot recollir el que escrius. Talkpuppy només llegeix els caràcters del costat del cursor, per posar bé els espais.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Activa';
 }

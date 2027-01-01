@@ -242,5 +242,11 @@
   },
   "@modelDescParakeet": {
     "description": "Parakeet supports bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ru, uk. Don't claim support for other languages."
-  }
+  },
+  "voiceKeyboardTitle": "Voice keyboard",
+  "voiceKeyboardOn": "On. Switch to it from your keyboard.",
+  "voiceKeyboardOff": "Off. Tap to turn it on in the system settings.",
+  "voiceKeyboardHintTitle": "Dictate from your keyboard",
+  "voiceKeyboardHintBody": "Turn Talkpuppy on as a voice keyboard, and the mic key in HeliBoard, FlorisBoard or other compatible keyboards will open it. Android warns that any keyboard can collect what you type. Talkpuppy only reads the characters next to the cursor, to get the spacing right.",
+  "voiceKeyboardTurnOn": "Turn on"
 }

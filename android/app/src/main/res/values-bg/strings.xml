@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Говорният модел не можа да се зареди.</string>
     <string name="overlay_error_transcription">Транскрипцията не бе успешна.</string>
     <string name="overlay_error_startup">Talkpuppy не успя да започне записа. Опитай отново.</string>
+    <string name="overlay_error_busy">Talkpuppy е зает с друг запис.</string>
+    <string name="panel_tap_to_speak">Докоснете, за да говорите</string>
+    <string name="panel_listening">Слушам… докоснете за спиране</string>
+    <string name="panel_transcribing">Транскрибиране…</string>
+    <string name="panel_back_to_keyboard">Назад към клавиатурата</string>
+    <string name="panel_open_app">Отваряне на Talkpuppy</string>
+    <string name="voice_input_label">Гласово въвеждане</string>
 </resources>

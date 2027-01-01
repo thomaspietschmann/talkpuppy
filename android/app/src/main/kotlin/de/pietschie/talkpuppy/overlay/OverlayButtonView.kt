@@ -64,6 +64,9 @@ class OverlayButtonView(
             invalidate()
         }
 
+    /** Off where the button can't move: a sliding finger still taps. */
+    var draggable: Boolean = true
+
     /** Microphone level 0..1 while recording. */
     var level: Float = 0f
         set(value) {
@@ -160,7 +163,7 @@ class OverlayButtonView(
                 postDelayed(longPress, LONG_PRESS_MS)
             }
             MotionEvent.ACTION_MOVE -> {
-                if (!dragging && !longPressed &&
+                if (draggable && !dragging && !longPressed &&
                     (Math.abs(event.rawX - downX) > touchSlop || Math.abs(event.rawY - downY) > touchSlop)
                 ) {
                     dragging = true

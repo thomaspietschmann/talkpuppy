@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Talmodellen kunde inte läsas in.</string>
     <string name="overlay_error_transcription">Transkriberingen misslyckades.</string>
     <string name="overlay_error_startup">Talkpuppy kunde inte starta inspelningen. Försök igen.</string>
+    <string name="overlay_error_busy">Talkpuppy är upptagen med en annan inspelning.</string>
+    <string name="panel_tap_to_speak">Tryck för att tala</string>
+    <string name="panel_listening">Lyssnar… tryck för att stoppa</string>
+    <string name="panel_transcribing">Transkriberar…</string>
+    <string name="panel_back_to_keyboard">Tillbaka till tangentbordet</string>
+    <string name="panel_open_app">Öppna Talkpuppy</string>
+    <string name="voice_input_label">Röstinmatning</string>
 </resources>

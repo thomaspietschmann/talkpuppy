@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Methu llwytho\'r model lleferydd.</string>
     <string name="overlay_error_transcription">Methodd y trawsgrifio.</string>
     <string name="overlay_error_startup">Methodd Talkpuppy â dechrau recordio. Rho gynnig arall arni.</string>
+    <string name="overlay_error_busy">Mae Talkpuppy yn brysur gyda recordiad arall.</string>
+    <string name="panel_tap_to_speak">Tapiwch i siarad</string>
+    <string name="panel_listening">Yn gwrando… tapiwch i stopio</string>
+    <string name="panel_transcribing">Yn trawsgrifio…</string>
+    <string name="panel_back_to_keyboard">Yn ôl i\'r bysellfwrdd</string>
+    <string name="panel_open_app">Agor Talkpuppy</string>
+    <string name="voice_input_label">Mewnbwn llais</string>
 </resources>

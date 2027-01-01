@@ -92,5 +92,11 @@
   "downloadNetworkError": "It-tniżżil falla. Jekk jogħġbok iċċekkja l-konnessjoni tal-internet u erġa' pprova.",
   "downloadNotModelFile": "Is-server ma bagħatx fajl tal-mudell (forsi paġna tal-login tal-Wi-Fi). Jekk jogħġbok iċċekkja n-netwerk u erġa' pprova.",
   "downloadCorrupt": "Il-fajl imniżżel {file} huwa korrott. Jekk jogħġbok erġa' pprova.",
-  "downloadNoSpace": "M'hemmx biżżejjed spazju għal {model}."
+  "downloadNoSpace": "M'hemmx biżżejjed spazju għal {model}.",
+  "voiceKeyboardTitle": "Tastiera bil-vuċi",
+  "voiceKeyboardOn": "Mixgħula. Aqleb għaliha mit-tastiera tiegħek.",
+  "voiceKeyboardOff": "Mitfija. Tektek biex tixgħelha fis-settings tas-sistema.",
+  "voiceKeyboardHintTitle": "Iddetta mit-tastiera",
+  "voiceKeyboardHintBody": "Ixgħel Talkpuppy bħala tastiera bil-vuċi, u l-buttuna tal-mikrofonu f'HeliBoard, FlorisBoard jew tastieri kompatibbli oħra tiftħu. Android iwissi li kull tastiera tista' tiġbor dak li tikteb. Talkpuppy jaqra biss il-karattri ħdejn il-cursor, biex ipoġġi l-ispazji sew.",
+  "voiceKeyboardTurnOn": "Ixgħel"
 }

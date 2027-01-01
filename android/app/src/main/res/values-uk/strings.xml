@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Не вдалося завантажити мовну модель.</string>
     <string name="overlay_error_transcription">Не вдалося виконати транскрипцію.</string>
     <string name="overlay_error_startup">Talkpuppy не вдалося почати запис. Спробуй ще раз.</string>
+    <string name="overlay_error_busy">Talkpuppy зайнятий іншим записом.</string>
+    <string name="panel_tap_to_speak">Торкніться, щоб говорити</string>
+    <string name="panel_listening">Слухаю… торкніться, щоб зупинити</string>
+    <string name="panel_transcribing">Розпізнавання…</string>
+    <string name="panel_back_to_keyboard">Назад до клавіатури</string>
+    <string name="panel_open_app">Відкрити Talkpuppy</string>
+    <string name="voice_input_label">Голосове введення</string>
 </resources>

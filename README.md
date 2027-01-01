@@ -18,6 +18,9 @@ transcript is already in your clipboard, ready to paste into any app.
 - **Dictate into any app (Android)**: a floating record button over other
   apps inserts the transcript right at the cursor — see
   [Floating button](#floating-button-android).
+- **Voice keyboard and speech recognizer (Android)**: switch to Talkpuppy
+  from your keyboard, or let other apps use it for speech input — see
+  [Voice input](#voice-input-android).
 - **Short-lived history**: recordings and transcripts are deleted
   automatically after 3 days (or manually), and excluded from iCloud/Android
   backups.
@@ -98,6 +101,38 @@ it sets the field's text, or pastes it in browsers and password fields. If
 none of that works (a field that doesn't accept text from outside), the
 text is put on the clipboard and the button says so.
 
+## Voice input (Android)
+
+Besides the floating button, Talkpuppy plugs into Android's own voice input.
+None of this needs the accessibility service.
+
+**Voice keyboard.** Turn it on under *Settings → Voice keyboard* (or the
+system's on-screen keyboard settings); until then a card on the start screen
+offers it. Switching to it starts recording;
+tap to stop, and the text is typed and your previous keyboard returns. The
+panel shows Talkpuppy's icon and name, so you can tell who is listening, and
+has buttons to cancel or go back to typing. In
+password fields it waits for a tap. If you move to another field while it
+records or transcribes, the text goes to the clipboard or the recording is
+dropped, so it isn't typed into the wrong place.
+
+| Keyboard | How to get there |
+|---|---|
+| HeliBoard, FlorisBoard | The keyboard's mic key |
+| Gboard, Samsung Keyboard | Their mic keys only use their own voice input: switch with the system's keyboard switcher |
+
+**Speech popup and recognizer.** Apps and keyboards that ask Android for
+speech input (`RECOGNIZE_SPEECH`) can
+pick Talkpuppy, and apps using `SpeechRecognizer` can use it as their
+recognition service. Both stop by themselves after about 2 s of silence (or
+give up after 6 s if nothing is said) and use the language set in
+Talkpuppy. Many phones have no setting to choose the
+default recognition service.
+
+All of these use the model set in the app, like the floating button. Their
+dictations aren't added to the app's history. One dictation runs at a time;
+while one does, or while the app itself records, the others say they're busy.
+
 ## Privacy
 
 - Audio is recorded to app-private storage and transcribed on the device.
@@ -110,9 +145,14 @@ text is put on the clipboard and the button says so.
   backups; downloaded models are never backed up either.
 - The floating button's accessibility service only reads the text field
   you're typing in, and only to insert the dictation; it doesn't read other
-  screen content, stores nothing from other apps and logs nothing. Its
-  recordings go to the app's cache and are deleted right after
+  screen content, stores nothing from other apps and logs nothing.
+- Recordings made outside the app (floating button, voice keyboard, speech
+  popup and recognizer) go to the app's cache and are deleted right after
   transcription.
+- The voice keyboard reads only the characters right next to the cursor, to
+  get the spacing right, and none in password fields.
+- The speech popup and recognizer return the transcript to the app that asked
+  for it.
 - Transcripts copied to the clipboard are marked sensitive: Android 13+
   hides them from the clipboard preview and clipboard sync, iOS keeps them
   local (no Universal Clipboard to your other devices). Turn off
@@ -148,7 +188,7 @@ conversion.
 
 | Component | Use | License |
 |---|---|---|
-| [Silero VAD](https://github.com/snakers4/silero-vad) (`assets/models/silero_vad.onnx`) | Splits long recordings at pauses (offline models) | MIT — © Silero Team |
+| [Silero VAD](https://github.com/snakers4/silero-vad) (`assets/models/silero_vad.onnx`) | Splits long recordings at pauses (offline models); notices when you've stopped talking (speech popup and recognizer) | MIT — © Silero Team |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Speech recognition runtime | Apache-2.0 — © Xiaomi Corporation and contributors |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) (via sherpa-onnx) | Neural network inference | MIT — © Microsoft Corporation |
 | [Flutter](https://flutter.dev) | App framework | BSD-3-Clause — © The Flutter Authors |
@@ -171,7 +211,29 @@ applies: you may read it, but reuse requires permission.
 flutter pub get
 flutter analyze
 flutter test
+cd android && ./gradlew :app:testDebugUnitTest   # Kotlin unit tests
 ```
+
+The Gradle tests need one Flutter build first (it writes
+`android/local.properties`). CI runs only `flutter analyze` and
+`flutter test`, so run the Kotlin tests yourself.
+
+### How dictation outside the app works
+
+The floating button, voice keyboard, speech popup and recognition service are
+native front ends to one Flutter engine (`TalkpuppyEngine`), so they share the
+app's transcriber and loaded model.
+
+| Where | What it does |
+|---|---|
+| `android/…/dictation/DictationSessions.kt` | One session at a time for all front ends; timeouts |
+| `android/…/dictation/` (other files) | Channel to Dart, and the panel of the keyboard and popup |
+| `android/…/overlay/`, `ime/`, `recognition/` | The front ends |
+| `lib/overlay/overlay_controller.dart` | Records and transcribes (channel `talkpuppy/overlay`) |
+| `lib/services/endpoint_detector.dart` | Stop on silence |
+
+Only the floating button starts a foreground service for the microphone. The
+others have not needed one on the emulator.
 
 ### End-to-end tests
 
@@ -187,7 +249,8 @@ maestro test .maestro/ios      # iOS simulator: onboarding, settings, licenses,
 
 The Android script resets Talkpuppy's data on the emulator and uses the
 debug APK, whose `DebugInsertReceiver` triggers insertion without a
-microphone. Emulators/simulators record silence (or no audio at all on the
+microphone. The same script checks that the voice keyboard and the speech
+popup start and stop. Emulators/simulators record silence (or no audio at all on the
 iOS simulator), so real speech is tested on devices.
 
 ### Releases

@@ -92,5 +92,11 @@
   "downloadNetworkError": "Download non riuscito. Controlla la connessione a internet e riprova.",
   "downloadNotModelFile": "Il server non ha restituito un file del modello (forse una pagina di accesso Wi-Fi). Controlla la rete e riprova.",
   "downloadCorrupt": "Il file scaricato {file} è danneggiato. Riprova.",
-  "downloadNoSpace": "Spazio di archiviazione insufficiente per {model}."
+  "downloadNoSpace": "Spazio di archiviazione insufficiente per {model}.",
+  "voiceKeyboardTitle": "Tastiera vocale",
+  "voiceKeyboardOn": "Attiva. Passa a questa dalla tua tastiera.",
+  "voiceKeyboardOff": "Disattivata. Tocca per attivarla nelle impostazioni di sistema.",
+  "voiceKeyboardHintTitle": "Detta dalla tastiera",
+  "voiceKeyboardHintBody": "Attiva Talkpuppy come tastiera vocale e il tasto microfono di HeliBoard, FlorisBoard o altre tastiere compatibili la aprirà. Android avvisa che qualsiasi tastiera può raccogliere ciò che digiti. Talkpuppy legge solo i caratteri accanto al cursore, per mettere bene gli spazi.",
+  "voiceKeyboardTurnOn": "Attiva"
 }

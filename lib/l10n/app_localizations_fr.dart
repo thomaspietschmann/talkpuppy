@@ -340,4 +340,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Espace de stockage insuffisant pour $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Clavier vocal';
+
+  @override
+  String get voiceKeyboardOn => 'Activé. Passe dessus depuis ton clavier.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Désactivé. Touche pour l\'activer dans les réglages du système.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Dicte depuis ton clavier';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Active Talkpuppy comme clavier vocal, et la touche micro de HeliBoard, FlorisBoard ou d\'autres claviers compatibles l\'ouvrira. Android avertit que tout clavier peut collecter ce que tu tapes. Talkpuppy ne lit que les caractères à côté du curseur, pour bien placer les espaces.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Activer';
 }

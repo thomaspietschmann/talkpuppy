@@ -92,5 +92,11 @@
   "downloadNetworkError": "Nedladdningen misslyckades. Kontrollera internetanslutningen och försök igen.",
   "downloadNotModelFile": "Servern skickade ingen modellfil (kanske en inloggningssida för wifi). Kontrollera nätverket och försök igen.",
   "downloadCorrupt": "Den nedladdade filen {file} är skadad. Försök igen.",
-  "downloadNoSpace": "Inte tillräckligt med lagringsutrymme för {model}."
+  "downloadNoSpace": "Inte tillräckligt med lagringsutrymme för {model}.",
+  "voiceKeyboardTitle": "Rösttangentbord",
+  "voiceKeyboardOn": "På. Byt till det från ditt tangentbord.",
+  "voiceKeyboardOff": "Av. Tryck för att slå på det i systeminställningarna.",
+  "voiceKeyboardHintTitle": "Diktera från tangentbordet",
+  "voiceKeyboardHintBody": "Slå på Talkpuppy som rösttangentbord, så öppnar mikrofonknappen i HeliBoard, FlorisBoard eller andra kompatibla tangentbord det. Android varnar för att alla tangentbord kan samla in det du skriver. Talkpuppy läser bara tecknen intill markören för att mellanslagen ska bli rätt.",
+  "voiceKeyboardTurnOn": "Slå på"
 }

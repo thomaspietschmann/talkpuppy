@@ -92,5 +92,11 @@
   "downloadNetworkError": "Download mislykkedes. Tjek din internetforbindelse, og prøv igen.",
   "downloadNotModelFile": "Serveren sendte ikke en modelfil (måske en login-side til wi-fi). Tjek dit netværk, og prøv igen.",
   "downloadCorrupt": "Den downloadede fil {file} er beskadiget. Prøv igen.",
-  "downloadNoSpace": "Ikke nok lagerplads til {model}."
+  "downloadNoSpace": "Ikke nok lagerplads til {model}.",
+  "voiceKeyboardTitle": "Taletastatur",
+  "voiceKeyboardOn": "Til. Skift til det fra dit tastatur.",
+  "voiceKeyboardOff": "Fra. Tryk for at slå det til i systemindstillingerne.",
+  "voiceKeyboardHintTitle": "Dikter fra dit tastatur",
+  "voiceKeyboardHintBody": "Slå Talkpuppy til som taletastatur, så åbner mikrofontasten i HeliBoard, FlorisBoard eller andre kompatible tastaturer det. Android advarer om, at ethvert tastatur kan indsamle det, du skriver. Talkpuppy læser kun tegnene ved markøren for at få mellemrummene rigtige.",
+  "voiceKeyboardTurnOn": "Slå til"
 }

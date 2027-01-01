@@ -19,4 +19,11 @@
     <string name="overlay_error_model_load">The speech model couldn\'t be loaded.</string>
     <string name="overlay_error_transcription">Transcription failed.</string>
     <string name="overlay_error_startup">Talkpuppy couldn\'t start the recording. Please try again.</string>
+    <string name="overlay_error_busy">Talkpuppy is busy with another recording.</string>
+    <string name="panel_tap_to_speak">Tap to speak</string>
+    <string name="panel_listening">Listening… tap to stop</string>
+    <string name="panel_transcribing">Transcribing…</string>
+    <string name="panel_back_to_keyboard">Back to keyboard</string>
+    <string name="panel_open_app">Open Talkpuppy</string>
+    <string name="voice_input_label">Voice input</string>
 </resources>

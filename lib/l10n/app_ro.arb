@@ -92,5 +92,11 @@
   "downloadNetworkError": "Descărcarea a eșuat. Verifică conexiunea la internet și încearcă din nou.",
   "downloadNotModelFile": "Serverul nu a returnat un fișier de model (poate o pagină de autentificare Wi-Fi). Verifică rețeaua și încearcă din nou.",
   "downloadCorrupt": "Fișierul descărcat {file} este corupt. Încearcă din nou.",
-  "downloadNoSpace": "Spațiu de stocare insuficient pentru {model}."
+  "downloadNoSpace": "Spațiu de stocare insuficient pentru {model}.",
+  "voiceKeyboardTitle": "Tastatură vocală",
+  "voiceKeyboardOn": "Activată. Comutați la ea de pe tastatura dvs.",
+  "voiceKeyboardOff": "Dezactivată. Atingeți pentru a o activa în setările sistemului.",
+  "voiceKeyboardHintTitle": "Dictați de la tastatură",
+  "voiceKeyboardHintBody": "Activați Talkpuppy ca tastatură vocală, iar tasta de microfon din HeliBoard, FlorisBoard sau alte tastaturi compatibile o va deschide. Android avertizează că orice tastatură poate colecta ce tastați. Talkpuppy citește doar caracterele de lângă cursor, pentru a pune corect spațiile.",
+  "voiceKeyboardTurnOn": "Activează"
 }

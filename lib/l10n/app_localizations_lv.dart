@@ -338,4 +338,25 @@ class AppLocalizationsLv extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Nepietiek vietas modelim $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Balss tastatūra';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Ieslēgta. Pārslēdzieties uz to no savas tastatūras.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Izslēgta. Pieskarieties, lai ieslēgtu sistēmas iestatījumos.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Diktējiet no tastatūras';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Ieslēdziet Talkpuppy kā balss tastatūru, un to atvērs mikrofona taustiņš HeliBoard, FlorisBoard vai citās saderīgās tastatūrās. Android brīdina, ka jebkura tastatūra var vākt jūsu rakstīto. Talkpuppy lasa tikai rakstzīmes blakus kursoram, lai pareizi saliktu atstarpes.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Ieslēgt';
 }

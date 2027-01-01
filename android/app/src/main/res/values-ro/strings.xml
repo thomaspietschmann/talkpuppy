@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Modelul de vorbire nu a putut fi încărcat.</string>
     <string name="overlay_error_transcription">Transcrierea a eșuat.</string>
     <string name="overlay_error_startup">Talkpuppy nu a putut porni înregistrarea. Încearcă din nou.</string>
+    <string name="overlay_error_busy">Talkpuppy este ocupat cu altă înregistrare.</string>
+    <string name="panel_tap_to_speak">Atingeți pentru a vorbi</string>
+    <string name="panel_listening">Ascult… atingeți pentru a opri</string>
+    <string name="panel_transcribing">Se transcrie…</string>
+    <string name="panel_back_to_keyboard">Înapoi la tastatură</string>
+    <string name="panel_open_app">Deschide Talkpuppy</string>
+    <string name="voice_input_label">Introducere vocală</string>
 </resources>

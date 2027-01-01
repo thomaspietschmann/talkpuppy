@@ -338,4 +338,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Tallennustila ei riitä mallille $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Puhenäppäimistö';
+
+  @override
+  String get voiceKeyboardOn =>
+      'Käytössä. Vaihda siihen omasta näppäimistöstäsi.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'Pois käytöstä. Ota käyttöön järjestelmäasetuksissa napauttamalla.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Sanele näppäimistöltä';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Ota Talkpuppy käyttöön puhenäppäimistönä, niin HeliBoardin, FlorisBoardin tai muun yhteensopivan näppäimistön mikrofonipainike avaa sen. Android varoittaa, että mikä tahansa näppäimistö voi kerätä kirjoittamasi tekstin. Talkpuppy lukee vain kohdistimen viereiset merkit, jotta välilyönnit menevät oikein.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Ota käyttöön';
 }

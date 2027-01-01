@@ -92,5 +92,11 @@
   "downloadNetworkError": "Pobieranie nie powiodło się. Sprawdź połączenie z internetem i spróbuj ponownie.",
   "downloadNotModelFile": "Serwer nie zwrócił pliku modelu (może to strona logowania do Wi-Fi). Sprawdź sieć i spróbuj ponownie.",
   "downloadCorrupt": "Pobrany plik {file} jest uszkodzony. Spróbuj ponownie.",
-  "downloadNoSpace": "Za mało miejsca na {model}."
+  "downloadNoSpace": "Za mało miejsca na {model}.",
+  "voiceKeyboardTitle": "Klawiatura głosowa",
+  "voiceKeyboardOn": "Włączona. Przełącz się na nią ze swojej klawiatury.",
+  "voiceKeyboardOff": "Wyłączona. Dotknij, aby włączyć ją w ustawieniach systemu.",
+  "voiceKeyboardHintTitle": "Dyktuj z klawiatury",
+  "voiceKeyboardHintBody": "Włącz Talkpuppy jako klawiaturę głosową, a otworzy ją klawisz mikrofonu w HeliBoard, FlorisBoard lub innych zgodnych klawiaturach. Android ostrzega, że każda klawiatura może zbierać to, co piszesz. Talkpuppy czyta tylko znaki obok kursora, by dobrze wstawić spacje.",
+  "voiceKeyboardTurnOn": "Włącz"
 }

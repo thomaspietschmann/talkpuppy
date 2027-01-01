@@ -17,4 +17,11 @@
     <string name="overlay_error_model_load">Не удалось загрузить речевую модель.</string>
     <string name="overlay_error_transcription">Не удалось выполнить расшифровку.</string>
     <string name="overlay_error_startup">Talkpuppy не удалось начать запись. Попробуй ещё раз.</string>
+    <string name="overlay_error_busy">Talkpuppy занят другой записью.</string>
+    <string name="panel_tap_to_speak">Нажми, чтобы говорить</string>
+    <string name="panel_listening">Слушаю… нажми, чтобы остановить</string>
+    <string name="panel_transcribing">Распознавание…</string>
+    <string name="panel_back_to_keyboard">Вернуться к клавиатуре</string>
+    <string name="panel_open_app">Открыть Talkpuppy</string>
+    <string name="voice_input_label">Голосовой ввод</string>
 </resources>

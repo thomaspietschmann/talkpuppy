@@ -338,4 +338,24 @@ class AppLocalizationsGa extends AppLocalizations {
   String downloadNoSpace(String model) {
     return 'Níl dóthain stórais ann do $model.';
   }
+
+  @override
+  String get voiceKeyboardTitle => 'Méarchlár gutha';
+
+  @override
+  String get voiceKeyboardOn => 'Ar siúl. Athraigh chuige ó do mhéarchlár.';
+
+  @override
+  String get voiceKeyboardOff =>
+      'As. Tapáil lena chur ar siúl i socruithe an chórais.';
+
+  @override
+  String get voiceKeyboardHintTitle => 'Deachtaigh ón méarchlár';
+
+  @override
+  String get voiceKeyboardHintBody =>
+      'Cuir Talkpuppy ar siúl mar mhéarchlár gutha, agus osclóidh eochair an mhicreafóin in HeliBoard, FlorisBoard nó méarchláir chomhoiriúnacha eile é. Tugann Android rabhadh gur féidir le méarchlár ar bith a gclóscríobhann tú a bhailiú. Ní léann Talkpuppy ach na carachtair in aice an chúrsóra, chun na spásanna a chur i gceart.';
+
+  @override
+  String get voiceKeyboardTurnOn => 'Cuir ar siúl';
 }

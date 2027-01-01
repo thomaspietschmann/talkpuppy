@@ -12,6 +12,7 @@ class SettingsService extends ChangeNotifier {
   static const _kHaptics = 'haptics';
   static const _kOnboardingComplete = 'onboardingComplete';
   static const _kAppLanguage = 'appLanguage';
+  static const _kVoiceKeyboardHintDismissed = 'voiceKeyboardHintDismissed';
 
   /// Read directly by the Android accessibility service (as
   /// `flutter.overlayEnabled` in `FlutterSharedPreferences`), which shows
@@ -78,13 +79,21 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Android only: "Later" on the home screen's voice keyboard card.
+  bool get voiceKeyboardHintDismissed =>
+      _prefs.getBool(_kVoiceKeyboardHintDismissed) ?? false;
+
+  set voiceKeyboardHintDismissed(bool value) {
+    _prefs.setBool(_kVoiceKeyboardHintDismissed, value);
+    notifyListeners();
+  }
+
   /// Re-reads values another Flutter engine in the same process may have
   /// written (the Android overlay runs in its own engine, with its own
   /// cached copy of the preferences).
   Future<void> reload() => _prefs.reload();
 
-  bool get onboardingComplete =>
-      _prefs.getBool(_kOnboardingComplete) ?? false;
+  bool get onboardingComplete => _prefs.getBool(_kOnboardingComplete) ?? false;
 
   set onboardingComplete(bool value) {
     _prefs.setBool(_kOnboardingComplete, value);

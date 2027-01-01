@@ -181,6 +181,32 @@ check "button fully on screen in landscape ($r in ${lw}x${lh})" '[ -n "$r" ] && 
 $ADB shell settings put system user_rotation 0; sleep 3
 home
 
+echo "▶ Voice keyboard and speech popup"
+IME=$PKG/.ime.VoiceInputMethodService
+previous_ime=$($ADB shell settings get secure default_input_method)
+panel_state() {
+  local deadline=$((SECONDS + ${2:-20}))
+  while [ $SECONDS -lt $deadline ]; do
+    $ADB logcat -d -s TalkpuppyPanel | grep -qE "state=($1)" && return 0
+    sleep 0.3
+  done
+  return 1
+}
+$ADB shell am start -n com.google.android.settings.intelligence/.modules.search.SearchActivity >/dev/null 2>&1; sleep 3
+$ADB shell ime enable $IME >/dev/null
+log_mark; $ADB shell ime set $IME >/dev/null
+check "switching to the voice keyboard records" 'panel_state RECORDING'
+$ADB shell input keyevent KEYCODE_BACK
+check "hiding it cancels the recording" 'panel_state IDLE 5'
+$ADB shell ime set "$previous_ime" >/dev/null; $ADB shell ime disable $IME >/dev/null
+home
+log_mark; $ADB shell am start -a android.speech.action.RECOGNIZE_SPEECH -p $PKG >/dev/null 2>&1
+check "popup records" 'panel_state RECORDING'
+check "popup gives up on silence" 'panel_state NO_SPEECH 15'
+$ADB shell input keyevent KEYCODE_BACK; sleep 1
+check "no crash" '! crashed'
+home
+
 echo "▶ Microphone permission revoked"
 $ADB shell pm revoke $PKG android.permission.RECORD_AUDIO; sleep 3
 service_off; service_on; sleep 3
